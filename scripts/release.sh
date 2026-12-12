@@ -36,3 +36,4 @@ read -r answer
 git tag "$tag"
 git push origin "$tag"
 "$gh" release create "$tag" "dist/OpenShelf-$version.apk" dist/OpenShelf.apk --title "Open Shelf $version" --notes-file "$notes"
+"$gh" workflow run catalog.yml --ref main || echo "Start the catalog workflow by hand so the catalog lists $tag" >&2
