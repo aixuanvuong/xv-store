@@ -241,6 +241,10 @@ object CatalogUpdate {
 internal fun githubSha256(asset: JSONObject): String? =
     asset.optString("digest").takeIf { it.startsWith("sha256:") }?.removePrefix("sha256:")?.takeIf { it.matches(Regex("[0-9a-fA-F]{64}")) }
 
+internal fun Apk.toJson(): JSONObject = JSONObject().put("name", name).put("abi", abi).put("url", url).put("size", size).put("sha256", sha256)
+
+internal fun apkFrom(o: JSONObject) = Apk(o.getString("name"), o.getString("abi"), o.getString("url"), o.getLong("size"), o.optString("sha256").takeIf { it.isNotEmpty() })
+
 object SelfUpdate {
     private const val REPO = "wingedpanther/openshelf"
     private const val CERT = "e574aa49fb0463eaf1229ce48b2ab201b86f806f38bda0e162a057e5b42355c2"
@@ -370,14 +374,14 @@ object GitHub {
     internal fun load(key: String): ReleaseInfo? = runCatching {
         val o = JSONObject(savedFile(key)!!.readText())
         ReleaseInfo(o.getString("tag"), o.getString("notes"), o.getJSONArray("apks").let { a ->
-            (0 until a.length()).map { a.getJSONObject(it) }.map { Apk(it.getString("name"), it.getString("abi"), it.getString("url"), it.getLong("size")) }
+            (0 until a.length()).map { apkFrom(a.getJSONObject(it)) }
         }, o.optString("date"))
     }.getOrNull()
 
     internal fun keep(key: String, info: ReleaseInfo) {
         val dir = saved ?: return
         runCatching {
-            val apks = JSONArray(info.apks.map { JSONObject().put("name", it.name).put("abi", it.abi).put("url", it.url).put("size", it.size) })
+            val apks = JSONArray(info.apks.map { it.toJson() })
             savedFile(key)!!.writeText(JSONObject().put("tag", info.tag).put("notes", info.notes).put("date", info.date).put("apks", apks).toString())
             val files = dir.listFiles().orEmpty()
             if (files.size > KEPT) files.sortedBy { it.lastModified() }.take(files.size - KEPT).forEach { it.delete() }
@@ -419,11 +423,11 @@ object GitHub {
         return info
     }
 
-    private fun info(o: JSONObject, tag: String): ReleaseInfo {
+    internal fun info(o: JSONObject, tag: String): ReleaseInfo {
         val assets = o.getJSONArray("assets")
         val all = (0 until assets.length()).map { assets.getJSONObject(it) }
             .filter { it.getString("name").endsWith(".apk", true) && !skip.containsMatchIn(it.getString("name")) }
-            .map { Apk(it.getString("name"), abiOf(it.getString("name")), it.getString("browser_download_url"), it.getLong("size")) }
+            .map { Apk(it.getString("name"), abiOf(it.getString("name")), it.getString("browser_download_url"), it.getLong("size"), githubSha256(it)) }
         val tv = all.filter { tvHint.containsMatchIn(it.name) }
         val apks = tv.ifEmpty { all.filterNot { phoneHint.containsMatchIn(it.name) }.ifEmpty { all } }
         return ReleaseInfo(tag, plain(o.optString("body")), apks, o.optString("published_at").take(10))

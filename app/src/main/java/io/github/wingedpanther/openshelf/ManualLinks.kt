@@ -146,9 +146,7 @@ object ManualLinks {
 
     private fun store(ctx: Context, link: ManualLink, rel: ReleaseInfo) {
         val assets = JSONArray()
-        rel.apks.forEach {
-            assets.put(JSONObject().put("name", it.name).put("abi", it.abi).put("url", it.url).put("size", it.size))
-        }
+        rel.apks.forEach { assets.put(it.toJson()) }
         prefs(ctx).edit().putString(
             cacheKey(link.pkg),
             JSONObject().put("at", System.currentTimeMillis()).put("tag", rel.tag).put("date", rel.date).put("apks", assets).toString(),
@@ -159,10 +157,7 @@ object ManualLinks {
         val raw = prefs(ctx).getString(cacheKey(link.pkg), null) ?: return null
         val o = JSONObject(raw)
         val assets = o.getJSONArray("apks")
-        val apks = (0 until assets.length()).map {
-            val a = assets.getJSONObject(it)
-            Apk(a.getString("name"), a.getString("abi"), a.getString("url"), a.getLong("size"))
-        }
+        val apks = (0 until assets.length()).map { apkFrom(assets.getJSONObject(it)) }
         o.getLong("at") to ReleaseInfo(o.getString("tag"), "", apks, o.optString("date"))
     }.getOrNull()
 
