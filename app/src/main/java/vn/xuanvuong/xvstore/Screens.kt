@@ -653,6 +653,11 @@ private fun PackCard(pack: Pack, onClick: () -> Unit) {
 }
 
 private fun packName(p: Pack): String = when (p.id) {
+    "gia-dinh" -> str(R.string.pack_gia_dinh)
+    "phim" -> str(R.string.pack_phim)
+    "am-nhac" -> str(R.string.pack_am_nhac)
+    "tien-ich" -> str(R.string.pack_tien_ich)
+    "tro-choi" -> str(R.string.pack_tro_choi)
     "new_tv" -> str(R.string.pack_new_tv)
     "media" -> str(R.string.pack_media)
     "games" -> str(R.string.pack_games)
@@ -2165,7 +2170,7 @@ private fun CodesDialog(title: String, body: String, apps: List<App>, link: Stri
             }
             if (codes.isNotEmpty()) {
                 Spacer(Modifier.width(24.dp))
-                Qr("https://wingedpanther.github.io/openshelf/#$link=" + codes.joinToString("."), 220.dp)
+                Qr("https://aixuanvuong.github.io/xv-store/#$link=" + codes.joinToString("."), 220.dp)
             }
             LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
         }

@@ -310,6 +310,11 @@
     <string name="row_packs">Starter packs</string>
     <string name="row_packs_sub">a few good apps to start with</string>
     <string name="pack_new_tv">Family pack</string>
+    <string name="pack_gia_dinh">Family pack</string>
+    <string name="pack_phim">Movie pack</string>
+    <string name="pack_am_nhac">Music pack</string>
+    <string name="pack_tien_ich">Utilities pack</string>
+    <string name="pack_tro_choi">Games pack</string>
     <string name="pack_media">Home media</string>
     <string name="pack_games">Games</string>
     <string name="pack_tools">Tools</string>

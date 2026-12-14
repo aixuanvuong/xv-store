@@ -180,7 +180,7 @@ object Help {
 
     val brand: String get() = Build.MANUFACTURER.lowercase().let { m -> brands.firstOrNull { it in m } ?: "other" }
     val operator: Boolean get() = brand in operators || Build.MODEL.lowercase().let { "jio" in it || "airtel" in it }
-    val url: String get() = "https://wingedpanther.github.io/openshelf/help.html#$brand"
+    val url: String get() = "https://aixuanvuong.github.io/xv-store/help.html#$brand"
 
     fun applies(message: String) = message in listOf(
         str(R.string.err_allow_install), str(R.string.err_blocked), str(R.string.err_install_timeout),
@@ -188,8 +188,8 @@ object Help {
 }
 
 object CatalogUpdate {
-    private const val BASE = "https://wingedpanther.github.io/openshelf/"
-    private const val KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAED2a7uym6JtB/aT5HoGy5eJWUiPD3LQ3oSgpJ9qLm/oLzZk5FqD741D1Lu8CW1F2gote9xH6iPxylektADgB75w=="
+    private const val BASE = "https://aixuanvuong.github.io/xv-store/"
+    private const val KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDnxLJJ+Pf+7Gf4I8dSZ2Ih5ZYgWiPJaCzxOlGlnvEUYddlj+hnjTbo8w5D7kr6s+L8S/2Gp7Bjix3Io+GKw40w=="
     private const val EVERY = 12 * 60 * 60 * 1000L
 
     var news by mutableStateOf<List<App>>(emptyList())

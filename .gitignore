@@ -12,3 +12,6 @@ keystore.properties
 tools/cache/
 __pycache__/
 /dist
+
+# Catalog signing key lives outside the repo; never commit keys
+*.pem

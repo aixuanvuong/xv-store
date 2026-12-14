@@ -301,6 +301,11 @@
     <string name="row_packs">Gói khởi đầu</string>
     <string name="row_packs_sub">vài ứng dụng tốt để bắt đầu</string>
     <string name="pack_new_tv">Gói Gia đình</string>
+    <string name="pack_gia_dinh">Gói Gia đình</string>
+    <string name="pack_phim">Gói Phim</string>
+    <string name="pack_am_nhac">Gói Âm nhạc</string>
+    <string name="pack_tien_ich">Gói Tiện ích</string>
+    <string name="pack_tro_choi">Gói Trò chơi</string>
     <string name="pack_media">Giải trí tại nhà</string>
     <string name="pack_games">Trò chơi</string>
     <string name="pack_tools">Tiện ích</string>

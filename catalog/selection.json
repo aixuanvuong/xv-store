@@ -1,0 +1,222 @@
+{
+ "generated": "2026-12-15",
+ "note": "XV Store curated catalog. Metadata copied unchanged from catalog/upstream.json.gz (Open Shelf catalog 2026-11-22) except room remapping noted per app. No IPTV/piracy/crack/VPN apps.",
+ "apps": [
+  {
+   "repo": "yuliskov/SmartTube",
+   "room": "Video"
+  },
+  {
+   "repo": "TeamNewPipe/NewPipe",
+   "room": "Streaming"
+  },
+  {
+   "repo": "libre-tube/LibreTube",
+   "room": "Streaming"
+  },
+  {
+   "repo": "jellyfin/jellyfin-androidtv",
+   "room": "Video"
+  },
+  {
+   "repo": "damontecres/Wholphin",
+   "room": "Video"
+  },
+  {
+   "repo": "DonutWare/Fladder",
+   "room": "Video"
+  },
+  {
+   "repo": "nova-video-player/aos-AVP",
+   "room": "Video players"
+  },
+  {
+   "repo": "anilbeesetti/nextplayer",
+   "room": "Video players"
+  },
+  {
+   "repo": "mpv-android/mpv-android",
+   "room": "Video players"
+  },
+  {
+   "repo": "moneytoo/Player",
+   "room": "Video players"
+  },
+  {
+   "repo": "MetrolistGroup/Metrolist",
+   "room": "Music"
+  },
+  {
+   "repo": "mornyeapp/Mornye",
+   "room": "Music"
+  },
+  {
+   "repo": "kawaiiDango/pano-scrobbler",
+   "room": "Music"
+  },
+  {
+   "repo": "avdept/JellyBoxPlayer",
+   "room": "Music"
+  },
+  {
+   "repo": "localsend/localsend",
+   "room": "Files & downloads"
+  },
+  {
+   "repo": "zhanghai/MaterialFiles",
+   "room": "Files & downloads"
+  },
+  {
+   "repo": "TeamAmaze/AmazeFileManager",
+   "room": "Files & downloads"
+  },
+  {
+   "repo": "researchxxl/syncthing-android",
+   "room": "Files & downloads"
+  },
+  {
+   "repo": "wolpi/prim-ftpd",
+   "room": "Files & downloads"
+  },
+  {
+   "repo": "truefedex/tv-bro",
+   "room": "Browsers"
+  },
+  {
+   "repo": "MuntashirAkon/AppManager",
+   "room": "Tools"
+  },
+  {
+   "repo": "d4rken-org/sdmaid-se",
+   "room": "Tools"
+  },
+  {
+   "repo": "NeoApplications/Neo-Backup",
+   "room": "Tools"
+  },
+  {
+   "repo": "keymapperorg/KeyMapper",
+   "room": "Tools"
+  },
+  {
+   "repo": "bk138/droidVNC-NG",
+   "room": "Tools"
+  },
+  {
+   "repo": "ImranR98/Obtainium",
+   "room": "App stores"
+  },
+  {
+   "repo": "home-assistant/android",
+   "room": "Smart home"
+  },
+  {
+   "repo": "theothernt/AerialViews",
+   "room": "Screensavers"
+  },
+  {
+   "repo": "deckerst/aves",
+   "room": "Photos"
+  },
+  {
+   "repo": "readest/readest",
+   "room": "Reading"
+  },
+  {
+   "repo": "gsantner/markor",
+   "room": "Learning"
+  },
+  {
+   "repo": "chadyi/StudyOnTV",
+   "room": "Learning"
+  },
+  {
+   "repo": "moonlight-stream/moonlight-android",
+   "room": "Games"
+  },
+  {
+   "repo": "Swordfish90/Lemuroid",
+   "room": "Games"
+  },
+  {
+   "repo": "yairm210/Unciv",
+   "room": "Games"
+  },
+  {
+   "repo": "supertuxkart/stk-code",
+   "room": "Games"
+  },
+  {
+   "repo": "nesbox/TIC-80",
+   "room": "Games"
+  },
+  {
+   "repo": "flyinghead/flycast",
+   "room": "Games"
+  },
+  {
+   "repo": "leanbitlab-org/LtvLauncher",
+   "room": "Launchers"
+  }
+ ],
+ "packs": [
+  {
+   "id": "gia-dinh",
+   "title": "Gói Gia đình",
+   "repos": [
+    "yuliskov/SmartTube",
+    "localsend/localsend",
+    "truefedex/tv-bro",
+    "anilbeesetti/nextplayer",
+    "zhanghai/MaterialFiles",
+    "theothernt/AerialViews"
+   ]
+  },
+  {
+   "id": "phim",
+   "title": "Gói Phim",
+   "repos": [
+    "jellyfin/jellyfin-androidtv",
+    "damontecres/Wholphin",
+    "yuliskov/SmartTube",
+    "anilbeesetti/nextplayer",
+    "nova-video-player/aos-AVP",
+    "mpv-android/mpv-android"
+   ]
+  },
+  {
+   "id": "am-nhac",
+   "title": "Gói Âm nhạc",
+   "repos": [
+    "MetrolistGroup/Metrolist",
+    "mornyeapp/Mornye",
+    "avdept/JellyBoxPlayer",
+    "kawaiiDango/pano-scrobbler"
+   ]
+  },
+  {
+   "id": "tien-ich",
+   "title": "Gói Tiện ích",
+   "repos": [
+    "localsend/localsend",
+    "zhanghai/MaterialFiles",
+    "TeamAmaze/AmazeFileManager",
+    "researchxxl/syncthing-android",
+    "truefedex/tv-bro",
+    "MuntashirAkon/AppManager"
+   ]
+  },
+  {
+   "id": "tro-choi",
+   "title": "Gói Trò chơi",
+   "repos": [
+    "moonlight-stream/moonlight-android",
+    "Swordfish90/Lemuroid",
+    "yairm210/Unciv",
+    "supertuxkart/stk-code",
+    "nesbox/TIC-80",
+    "flyinghead/flycast"
+   ]
+  }
+ ]
+}

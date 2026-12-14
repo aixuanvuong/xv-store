@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XV Store — Cửa hàng ứng dụng cho Android Box</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0e1a1c;color:#f2ede3;margin:0;padding:32px 20px;line-height:1.6}
+main{max-width:720px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:12px}
+.mark{background:#e8a33d;color:#231603;font-weight:800;border-radius:10px;padding:10px 12px}
+h1{margin:0;font-size:32px}
+a{color:#e8a33d}
+.btn{display:inline-block;background:#e8a33d;color:#231603;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;margin:12px 8px 12px 0}
+.card{background:#16282b;border-radius:14px;padding:18px 20px;margin:18px 0}
+#codes{display:none;border:2px solid #e8a33d}
+#codes b{font-size:22px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><span class="mark">XV</span><h1>XV Store</h1></div>
+  <p>Cửa hàng ứng dụng mã nguồn mở cho Android Box, tuyển chọn sẵn cho khách hàng của Anh Vương: cài app bằng remote, gói cài nhanh cho gia đình, tự cập nhật.</p>
+  <p>
+    <a class="btn" href="https://github.com/aixuanvuong/xv-store/releases/latest">Tải XV Store (APK)</a>
+    <a class="btn" href="help.html">Hướng dẫn cài đặt</a>
+  </p>
+  <div class="card" id="codes">
+    <p>Mã khôi phục ứng dụng của bạn:</p>
+    <p><b id="codeList"></b></p>
+    <p>Mở XV Store trên TV, vào Cài đặt → Khôi phục ứng dụng và nhập các mã trên.</p>
+  </div>
+  <div class="card">
+    <p><strong>Hỗ trợ &amp; bảo hành:</strong> Zalo <a href="https://zalo.me/0906802199">0906 802 199</a></p>
+    <p>XV Store là bản fork của <a href="https://github.com/wingedpanther/openshelf">Open Shelf</a>, phát hành theo giấy phép GPL-3.0. Mã nguồn: <a href="https://github.com/aixuanvuong/xv-store">github.com/aixuanvuong/xv-store</a>.</p>
+  </div>
+</main>
+<script>
+var m = location.hash.match(/link=([0-9.]+)/);
+if (m) {
+  document.getElementById('codes').style.display = 'block';
+  document.getElementById('codeList').textContent = m[1].split('.').join('  ');
+}
+</script>
+</body>
+</html>
