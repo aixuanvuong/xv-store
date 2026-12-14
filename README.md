@@ -1,3 +1,13 @@
+# XV Store
+
+XV Store is a fork of [Open Shelf](https://github.com/wingedpanther/openshelf) by wingedpanther,
+licensed under GPL-3.0 (see LICENSE). It is rebranded for Anh Vương's Android Box customers:
+Vietnamese UI, large-tile home layout, and support contact in the header and Settings.
+Catalog data still comes from the upstream Open Shelf catalog in this phase.
+Support & warranty (Zalo): 0906 802 199.
+
+---
+
 # Open Shelf
 
 An app store for Android TV that lists open-source TV apps from GitHub and installs them from each project's releases, using only the remote.

@@ -53,7 +53,7 @@
     <string name="action_update">Обновить</string>
     <string name="action_open">Открыть</string>
 
-    <string name="err_allow_install">Разрешите Open Shelf устанавливать приложения, затем снова нажмите «Установить».</string>
+    <string name="err_allow_install">Разрешите XV Store устанавливать приложения, затем снова нажмите «Установить».</string>
     <string name="err_allow_install_stuck">Если переключатель не включается, выполните с компьютера команду: adb shell appops set %1$s REQUEST_INSTALL_PACKAGES allow</string>
     <string name="err_generic">Что-то пошло не так. Попробуйте ещё раз.</string>
     <string name="err_download_http">Не удалось загрузить (HTTP %1$d). Попробуйте ещё раз.</string>
@@ -62,8 +62,8 @@
     <string name="err_conflict">Установленная копия подписана другим ключом. Сначала удалите её, затем установите отсюда.</string>
     <string name="err_storage">На этом ТВ недостаточно места.</string>
     <string name="err_incompatible">Эта сборка не запускается на этом ТВ.</string>
-    <string name="err_hash">Загруженный файл не совпал с тем, который ожидал Open Shelf, поэтому он удалён и ничего не установлено. Попробуйте ещё раз.</string>
-    <string name="held_key_changed">Этот файл подписан ключом, отличным от того, что Open Shelf записал для %1$s. Отложен на проверку.</string>
+    <string name="err_hash">Загруженный файл не совпал с тем, который ожидал XV Store, поэтому он удалён и ничего не установлено. Попробуйте ещё раз.</string>
+    <string name="held_key_changed">Этот файл подписан ключом, отличным от того, что XV Store записал для %1$s. Отложен на проверку.</string>
     <string name="held_sibling">На этом ТВ установлена %1$s-сборка %2$s. Сначала удалите её, затем установите эту.</string>
     <string name="held_other_build">%1$s на этом ТВ получена из чужой сборки. Android не обновит её этим файлом.</string>
 
@@ -79,7 +79,7 @@
     <string name="view_app">Страница приложения</string>
     <string name="row_tv">Создано для ТВ</string>
     <string name="row_tv_sub">приложения с оформлением для ТВ</string>
-    <string name="row_new">Новое в Open Shelf</string>
+    <string name="row_new">Новое в XV Store</string>
     <string name="row_new_sub">добавлено за последние два месяца</string>
     <string name="news_one">Добавлено 1 новое приложение: %1$s.</string>
     <plurals name="news_many">
@@ -91,7 +91,7 @@
     <string name="news_and">%1$s и %2$s</string>
     <string name="news_see">Смотреть новые приложения</string>
     <string name="news_title">Новые приложения</string>
-    <string name="news_body">Добавлено с момента последнего обновления списка Open Shelf.</string>
+    <string name="news_body">Добавлено с момента последнего обновления списка XV Store.</string>
     <string name="row_recent">Недавно обновлённые</string>
     <string name="row_recent_sub">новые релизы на GitHub</string>
     <string name="row_starred">Больше всего звёзд</string>
@@ -181,7 +181,7 @@
         <item quantity="other">%1$d обновления готово</item>
     </plurals>
     <string name="held_count">%1$d отложено на проверку</string>
-    <string name="from_shelf_count">%1$d из Open Shelf</string>
+    <string name="from_shelf_count">%1$d из XV Store</string>
     <plurals name="other_apps">
         <item quantity="one">%1$d другое приложение на этом ТВ</item>
         <item quantity="few">%1$d других приложения на этом ТВ</item>
@@ -189,8 +189,8 @@
         <item quantity="other">%1$d другого приложения на этом ТВ</item>
     </plurals>
     <string name="update_all">Обновить все</string>
-    <string name="section_from_shelf">Из Open Shelf</string>
-    <string name="mine_empty">Установленные из Open Shelf приложения появятся здесь вместе с обновлениями.</string>
+    <string name="section_from_shelf">Из XV Store</string>
+    <string name="mine_empty">Установленные из XV Store приложения появятся здесь вместе с обновлениями.</string>
     <string name="find_app">Найти приложение</string>
     <string name="held_sub">%1$s · подписано другим ключом</string>
     <string name="update_held">Обновление отложено</string>
@@ -199,29 +199,29 @@
     <string name="up_to_date">Актуально</string>
     <string name="details">Подробнее</string>
     <string name="section_other">Другие приложения на этом ТВ</string>
-    <string name="not_in_list">нет в списке Open Shelf</string>
-    <string name="other_listed">У Open Shelf есть своя сборка</string>
-    <string name="other_view">Открыть в Open Shelf</string>
+    <string name="not_in_list">нет в списке XV Store</string>
+    <string name="other_listed">У XV Store есть своя сборка</string>
+    <string name="other_view">Открыть в XV Store</string>
 
     <string name="set_accent">Цвет акцента</string>
     <string name="set_accent_help">Меняет цвет рамки фокуса, выбранных кнопок и точки на установленных приложениях. Нажмите ОК для смены.</string>
     <string name="set_appearance">Оформление</string>
     <string name="set_language">Язык</string>
-    <string name="set_language_help">«Как на ТВ» использует язык телевизора, если Open Shelf его поддерживает, иначе английский. Описания приложений остаются на английском. Нажмите ОК для переключения.</string>
+    <string name="set_language_help">«Как на ТВ» использует язык телевизора, если XV Store его поддерживает, иначе английский. Описания приложений остаются на английском. Нажмите ОК для переключения.</string>
     <string name="set_appearance_help">«Светлая» — белый фон для дневного просмотра, «Тёмная» — тёмно-графитовый для вечера. «Как на ТВ» подстраивается под системную тему телевизора. Нажмите ОК для переключения.</string>
-    <string name="set_install">Установка приложений из Open Shelf</string>
+    <string name="set_install">Установка приложений из XV Store</string>
     <string name="allowed">Разрешено</string>
     <string name="not_allowed">Ещё не разрешено</string>
-    <string name="set_install_help">Android попросит разрешить это один раз. После этого Open Shelf сможет устанавливать и обновлять приложения, и каждая установка всё равно потребует подтверждения.</string>
+    <string name="set_install_help">Android попросит разрешить это один раз. После этого XV Store сможет устанавливать и обновлять приложения, и каждая установка всё равно потребует подтверждения.</string>
     <string name="set_apk">Тип APK</string>
     <string name="apk_auto">Автоматически · %1$s</string>
-    <string name="set_apk_help">Многие приложения публикуют отдельный файл для каждого типа чипа. Open Shelf выбирает подходящий для этого ТВ. Поддерживается здесь: %1$s.</string>
+    <string name="set_apk_help">Многие приложения публикуют отдельный файл для каждого типа чипа. XV Store выбирает подходящий для этого ТВ. Поддерживается здесь: %1$s.</string>
     <string name="set_key">Если ключ подписи приложения изменится</string>
     <string name="set_key_value">Отложить обновление</string>
-    <string name="set_key_help">Каждый релиз подписан его разработчиком. Если новый файл подписан кем-то другим, Open Shelf сохранит текущую версию и не установит его. Чтобы всё же разрешить одно приложение, откройте его страницу и выберите «Игнорировать для этого приложения».</string>
+    <string name="set_key_help">Каждый релиз подписан его разработчиком. Если новый файл подписан кем-то другим, XV Store сохранит текущую версию и не установит его. Чтобы всё же разрешить одно приложение, откройте его страницу и выберите «Игнорировать для этого приложения».</string>
     <string name="set_catalog">Каталог</string>
     <string name="catalog_value">%1$s приложений · %2$s</string>
-    <string name="catalog_help">Каждое приложение для Android TV на GitHub, публикующее APK и выпускавшее релизы за последние 3 года. Проверено %1$s. Open Shelf еженедельно загружает новый список и проверяет его подпись перед использованием.</string>
+    <string name="catalog_help">Каждое приложение для Android TV на GitHub, публикующее APK и выпускавшее релизы за последние 3 года. Проверено %1$s. XV Store еженедельно загружает новый список и проверяет его подпись перед использованием.</string>
     <string name="set_stars">Скрывать приложения с числом звёзд меньше</string>
     <string name="set_stars_help">Убирает из «Обзора» совсем новые или малоиспользуемые приложения. Скрыто приложений: %1$s. Поиск всё равно находит их по точному названию.</string>
     <string name="set_streams">Скрывать IPTV и стриминговые приложения</string>
@@ -232,25 +232,25 @@
     <string name="cache_value">%1$s · Очистить</string>
     <string name="set_cache_help">Загруженные APK хранятся здесь, чтобы переустанавливать без повторной загрузки. Нажмите ОК, чтобы очистить их.</string>
     <string name="set_about">О приложении</string>
-    <string name="about_value">Open Shelf %1$s</string>
-    <string name="about_help">Open Shelf — открытое ПО под GPL-3.0, github.com/wingedpanther/openshelf. Названия, оформление и релизы приложений берутся из GitHub-репозиториев каждого проекта.</string>
+    <string name="about_value">XV Store %1$s</string>
+    <string name="about_help">XV Store — открытое ПО под GPL-3.0, github.com/wingedpanther/openshelf. Названия, оформление и релизы приложений берутся из GitHub-репозиториев каждого проекта.</string>
     <string name="settings_footer">Версия %1$s · %2$s приложений</string>
 
     <string name="self_update_title">Доступно обновление</string>
-    <string name="self_update_body">Доступен Open Shelf %2$s. У вас версия %1$s.</string>
+    <string name="self_update_body">Доступен XV Store %2$s. У вас версия %1$s.</string>
     <string name="self_update_later">Позже</string>
-    <string name="set_self_update">Проверять обновления Open Shelf</string>
-    <string name="set_self_update_help">При запуске и при открытии настроек проверяет GitHub на новый релиз Open Shelf. Прежде чем что-либо скачивать, появится запрос.</string>
+    <string name="set_self_update">Проверять обновления XV Store</string>
+    <string name="set_self_update_help">При запуске и при открытии настроек проверяет GitHub на новый релиз XV Store. Прежде чем что-либо скачивать, появится запрос.</string>
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="set_discord">Discord</string>
     <string name="discord_value">Присоединиться</string>
     <string name="discord_help">Вопросы, предложения приложений и новости релизов. Об ошибках по-прежнему сообщайте в issues на GitHub.</string>
-    <string name="discord_title">Присоединяйтесь к Discord Open Shelf</string>
+    <string name="discord_title">Присоединяйтесь к Discord XV Store</string>
     <string name="discord_body">Отсканируйте код камерой телефона или введите ссылку ниже.</string>
     <string name="set_coffee">Угостите меня кофе</string>
     <string name="coffee_value">Поддержать</string>
-    <string name="coffee_help">Open Shelf бесплатный, без рекламы и аккаунтов. Если он экономит вам время, можете поддержать проект.</string>
+    <string name="coffee_help">XV Store бесплатный, без рекламы и аккаунтов. Если он экономит вам время, можете поддержать проект.</string>
     <string name="set_mirror">Зеркало загрузки</string>
     <string name="mirror_auto">Авто</string>
     <string name="mirror_always">Всегда</string>
@@ -259,13 +259,13 @@
     <string name="whats_new">Что нового в %1$s</string>
     <string name="older_title">Установить %1$s?</string>
     <string name="older_checking">Ищем этот релиз на GitHub…</string>
-    <string name="older_install_body">Open Shelf загрузит %1$s из релизов проекта на GitHub и установит его. Как и при обычном обновлении, сначала проверяется ключ подписи.</string>
+    <string name="older_install_body">XV Store загрузит %1$s из релизов проекта на GitHub и установит его. Как и при обычном обновлении, сначала проверяется ключ подписи.</string>
     <string name="back_action">Вернуться к %1$s</string>
     <string name="back_title">Вернуться к %1$s?</string>
-    <string name="back_body">Android может вернуться к прежней версии, только удалив сначала %1$s %2$s — при этом удаляются данные и настройки. Open Shelf сначала скачивает %3$s, затем удаляет %2$s и устанавливает %3$s.</string>
+    <string name="back_body">Android может вернуться к прежней версии, только удалив сначала %1$s %2$s — при этом удаляются данные и настройки. XV Store сначала скачивает %3$s, затем удаляет %2$s и устанавливает %3$s.</string>
     <string name="back_go">Удалить и вернуться</string>
-    <string name="back_cancelled">Open Shelf удалил более новую версию, но установка была отменена. Нажмите «Установить», чтобы вернуть приложение.</string>
-    <string name="older_no_apk">В этом релизе нет APK, который Open Shelf может установить.</string>
+    <string name="back_cancelled">XV Store удалил более новую версию, но установка была отменена. Нажмите «Установить», чтобы вернуть приложение.</string>
+    <string name="older_no_apk">В этом релизе нет APK, который XV Store может установить.</string>
     <string name="older_failed">Не удалось связаться с GitHub. Повторите через минуту.</string>
     <string name="action_cancel">Отмена</string>
     <string name="whats_new_short">Что нового</string>
@@ -286,9 +286,9 @@
     <string name="unsupported_title">Нельзя установить на этом ТВ</string>
     <string name="unsupported_android">%1$s требует %2$s или новее. На этом ТВ — %3$s.</string>
     <string name="unsupported_cpu">У %1$s есть сборки только для %2$s. На этом ТВ процессор %3$s.</string>
-    <string name="err_install_timeout">Android не ответил, поэтому Open Shelf прекратил ожидание. Некоторые ТВ блокируют установку, начатую приложениями. Попробуйте ещё раз или установите APK с компьютера через adb.</string>
+    <string name="err_install_timeout">Android не ответил, поэтому XV Store прекратил ожидание. Некоторые ТВ блокируют установку, начатую приложениями. Попробуйте ещё раз или установите APK с компьютера через adb.</string>
     <string name="set_report">Сообщить о проблеме</string>
-    <string name="report_help">Показывает код для сканирования телефоном. Он открывает новый issue на GitHub с уже заполненными моделью ТВ, версией Android и версией Open Shelf.</string>
+    <string name="report_help">Показывает код для сканирования телефоном. Он открывает новый issue на GitHub с уже заполненными моделью ТВ, версией Android и версией XV Store.</string>
     <string name="report_title">Сообщить о проблеме</string>
     <string name="report_body">Отсканируйте код камерой телефона. Откроется новый issue на GitHub с этими данными. Затем опишите, что произошло.</string>
     <string name="report_tv">ТВ</string>
@@ -305,7 +305,7 @@
     <string name="help_title">Разрешите этому ТВ устанавливать приложения</string>
     <string name="help_step1">Откройте настройки ТВ и найдите «Неизвестные источники» или «Установка из неизвестных источников».</string>
     <string name="help_step2">На Google TV это в «Приложения» > «Безопасность и ограничения». На других Android TV — в «Настройки устройства» > «Безопасность и ограничения».</string>
-    <string name="help_step3">Включите это для Open Shelf, затем вернитесь и снова нажмите «Установить».</string>
+    <string name="help_step3">Включите это для XV Store, затем вернитесь и снова нажмите «Установить».</string>
     <string name="help_fire">На Fire TV это в «My Fire TV» > «Параметры разработчика» > «Установка из неизвестных источников».</string>
     <string name="help_operator">Приставки от операторов ТВ и интернета часто блокируют установку из приложений. Если шаги выше не помогли, установите APK с компьютера через adb.</string>
     <string name="help_more">Отсканируйте, чтобы получить помощь по этому ТВ на телефоне</string>
@@ -314,7 +314,7 @@
     <string name="pin_short">Используйте не менее 4 цифр</string>
     <string name="pin_wrong">Неверный PIN</string>
     <string name="set_pin">Родительский PIN</string>
-    <string name="set_pin_help">Запрашивает PIN перед каждой установкой, обновлением или удалением приложения. После верного PIN Open Shelf не спрашивает ещё 10 минут. Нажмите ОК, чтобы задать или удалить.</string>
+    <string name="set_pin_help">Запрашивает PIN перед каждой установкой, обновлением или удалением приложения. После верного PIN XV Store не спрашивает ещё 10 минут. Нажмите ОК, чтобы задать или удалить.</string>
     <string name="pin_turn_off">Введите PIN, чтобы отключить</string>
     <string name="pin_new">Выберите PIN из 4–6 цифр</string>
     <string name="pin_again">Введите тот же PIN ещё раз</string>
@@ -330,13 +330,13 @@
     <string name="pack_failed">Не установлено</string>
     <string name="unsupported_short">Не запустится здесь</string>
     <string name="set_backup">Резервная копия моих приложений</string>
-    <string name="backup_help">Показывает код для каждого приложения, установленного из Open Shelf. Сохраните его на телефоне, затем введите в «Восстановить приложения» на новом ТВ.</string>
+    <string name="backup_help">Показывает код для каждого приложения, установленного из XV Store. Сохраните его на телефоне, затем введите в «Восстановить приложения» на новом ТВ.</string>
     <string name="set_restore">Восстановить приложения</string>
     <string name="restore_value">Ввести коды</string>
-    <string name="restore_help">Введите коды из резервной копии или набора, и Open Shelf найдёт эти приложения, готовые к установке.</string>
+    <string name="restore_help">Введите коды из резервной копии или набора, и XV Store найдёт эти приложения, готовые к установке.</string>
     <string name="backup_title">Ваши приложения</string>
     <string name="backup_body">Отсканируйте QR-код, чтобы сохранить список на телефоне, или запишите коды. На новом ТВ зайдите в «Настройки», затем «Восстановить приложения» и введите их.</string>
-    <string name="backup_empty">На этом ТВ пока нет приложений из Open Shelf.</string>
+    <string name="backup_empty">На этом ТВ пока нет приложений из XV Store.</string>
     <string name="set_pack">Создать набор</string>
     <string name="pack_value">Выбрать приложения</string>
     <string name="pack_help">Выберите приложения на этом телевизоре и поделитесь ими как набором. Кто введёт его код в «Восстановить приложения», получит те же приложения.</string>
@@ -362,8 +362,8 @@
     <string name="direct_lookup">Найти %1$s на GitHub</string>
     <string name="direct_looking">Ищем %1$s…</string>
     <string name="direct_failed">Там нет релиза с APK.</string>
-    <string name="direct_note">Нет в списке Open Shelf.</string>
-    <string name="direct_warning">Нет в списке Open Shelf, поэтому никто не проверял, что оно сделано для ТВ. После установки Open Shelf будет его обновлять.</string>
+    <string name="direct_note">Нет в списке XV Store.</string>
+    <string name="direct_warning">Нет в списке XV Store, поэтому никто не проверял, что оно сделано для ТВ. После установки XV Store будет его обновлять.</string>
     <string name="set_phone">Приложение для телефона</string>
     <string name="phone_value">Открыть</string>
     <string name="phone_help">Ищите и выбирайте приложения на телефоне, а ТВ их установит. Телефон должен быть в той же сети Wi-Fi.</string>
@@ -385,6 +385,6 @@
     <string name="vt_flagged">%1$d из %2$d сканеров отметили его</string>
     <string name="vt_title">Отчёт VirusTotal</string>
     <string name="vt_body">VirusTotal проверил %1$s %2$s. %3$s. Отсканируйте код телефоном, чтобы увидеть полный отчёт.</string>
-    <string name="vt_body_unscanned">Open Shelf ещё не проверял %1$s на VirusTotal. Отсканируйте код телефоном, чтобы проверить там.</string>
+    <string name="vt_body_unscanned">XV Store ещё не проверял %1$s на VirusTotal. Отсканируйте код телефоном, чтобы проверить там.</string>
     <string name="upload_note">Отправлено с вашего телефона</string>
 </resources>

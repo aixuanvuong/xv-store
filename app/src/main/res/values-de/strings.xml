@@ -53,7 +53,7 @@
     <string name="action_update">Aktualisieren</string>
     <string name="action_open">Öffnen</string>
 
-    <string name="err_allow_install">Erlaube Open Shelf, Apps zu installieren, und drücke dann erneut auf Installieren.</string>
+    <string name="err_allow_install">Erlaube XV Store, Apps zu installieren, und drücke dann erneut auf Installieren.</string>
     <string name="err_allow_install_stuck">Lässt sich der Schalter nicht aktivieren, führe dies am Computer aus: adb shell appops set %1$s REQUEST_INSTALL_PACKAGES allow</string>
     <string name="err_generic">Etwas ist schiefgelaufen. Versuche es erneut.</string>
     <string name="err_download_http">Download fehlgeschlagen (HTTP %1$d). Versuche es erneut.</string>
@@ -62,8 +62,8 @@
     <string name="err_conflict">Die installierte Version wurde von jemand anderem signiert. Deinstalliere sie zuerst und installiere sie dann von hier.</string>
     <string name="err_storage">Nicht genügend Speicherplatz auf diesem TV.</string>
     <string name="err_incompatible">Dieser Build läuft nicht auf diesem TV.</string>
-    <string name="err_hash">Dieser Download stimmte nicht mit der Datei überein, die Open Shelf erwartet hat. Er wurde gelöscht und es wurde nichts installiert. Versuche es erneut.</string>
-    <string name="held_key_changed">Diese Datei ist mit einem anderen Schlüssel signiert als von Open Shelf für %1$s erfasst. Zur Überprüfung zurückgehalten.</string>
+    <string name="err_hash">Dieser Download stimmte nicht mit der Datei überein, die XV Store erwartet hat. Er wurde gelöscht und es wurde nichts installiert. Versuche es erneut.</string>
+    <string name="held_key_changed">Diese Datei ist mit einem anderen Schlüssel signiert als von XV Store für %1$s erfasst. Zur Überprüfung zurückgehalten.</string>
     <string name="held_sibling">Die Version von %1$s auf diesem TV ist der %2$s-Build. Deinstalliere sie zuerst und installiere dann diese.</string>
     <string name="held_other_build">%1$s auf diesem TV stammt aus einem fremden Build. Android aktualisiert es nicht mit dieser Datei.</string>
 
@@ -79,7 +79,7 @@
     <string name="view_app">App ansehen</string>
     <string name="row_tv">Für TV optimiert</string>
     <string name="row_tv_sub">Apps mit TV-Grafiken</string>
-    <string name="row_new">Neu in Open Shelf</string>
+    <string name="row_new">Neu in XV Store</string>
     <string name="row_new_sub">in den letzten zwei Monaten hinzugekommen</string>
     <string name="news_one">1 neue App: %1$s.</string>
     <plurals name="news_many">
@@ -169,14 +169,14 @@
         <item quantity="other">%1$d Updates verfügbar</item>
     </plurals>
     <string name="held_count">%1$d zur Überprüfung zurückgehalten</string>
-    <string name="from_shelf_count">%1$d aus Open Shelf</string>
+    <string name="from_shelf_count">%1$d aus XV Store</string>
     <plurals name="other_apps">
         <item quantity="one">%1$d weitere App auf diesem TV</item>
         <item quantity="other">%1$d weitere Apps auf diesem TV</item>
     </plurals>
     <string name="update_all">Alle aktualisieren</string>
-    <string name="section_from_shelf">Aus Open Shelf</string>
-    <string name="mine_empty">Apps, die du über Open Shelf installierst, erscheinen hier mitsamt Updates.</string>
+    <string name="section_from_shelf">Aus XV Store</string>
+    <string name="mine_empty">Apps, die du über XV Store installierst, erscheinen hier mitsamt Updates.</string>
     <string name="find_app">App suchen</string>
     <string name="held_sub">%1$s · mit anderem Schlüssel signiert</string>
     <string name="update_held">Update zurückgehalten</string>
@@ -185,29 +185,29 @@
     <string name="up_to_date">Auf dem neuesten Stand</string>
     <string name="details">Details</string>
     <string name="section_other">Weitere Apps auf diesem TV</string>
-    <string name="not_in_list">nicht in der Liste von Open Shelf</string>
-    <string name="other_listed">Open Shelf hat eine eigene Version</string>
-    <string name="other_view">In Open Shelf ansehen</string>
+    <string name="not_in_list">nicht in der Liste von XV Store</string>
+    <string name="other_listed">XV Store hat eine eigene Version</string>
+    <string name="other_view">In XV Store ansehen</string>
 
     <string name="set_accent">Akzentfarbe</string>
     <string name="set_accent_help">Färbt Fokusring, fokussierten Button und den Punkt für installierte Apps. Drücke OK, um die nächste auszuprobieren.</string>
     <string name="set_appearance">Erscheinungsbild</string>
     <string name="set_language">Sprache</string>
-    <string name="set_language_help">„System“ nutzt die Sprache des TVs, sofern Open Shelf sie unterstützt, sonst Englisch. App-Beschreibungen bleiben auf Englisch. Drücke OK zum Umschalten.</string>
+    <string name="set_language_help">„System“ nutzt die Sprache des TVs, sofern XV Store sie unterstützt, sonst Englisch. App-Beschreibungen bleiben auf Englisch. Drücke OK zum Umschalten.</string>
     <string name="set_appearance_help">„Hell“ nutzt einen weißen Hintergrund, „Dunkel“ einen anthrazitfarbenen für den Abend. „System“ folgt der Dunkelmodus-Einstellung des TVs. Drücke OK zum Umschalten.</string>
-    <string name="set_install">Apps aus Open Shelf installieren</string>
+    <string name="set_install">Apps aus XV Store installieren</string>
     <string name="allowed">Erlaubt</string>
     <string name="not_allowed">Noch nicht erlaubt</string>
-    <string name="set_install_help">Android fragt einmalig nach dieser Berechtigung. Danach kann Open Shelf Apps installieren und aktualisieren; jede Installation fragt weiterhin nach einer Bestätigung.</string>
+    <string name="set_install_help">Android fragt einmalig nach dieser Berechtigung. Danach kann XV Store Apps installieren und aktualisieren; jede Installation fragt weiterhin nach einer Bestätigung.</string>
     <string name="set_apk">APK-Typ</string>
     <string name="apk_auto">Automatisch · %1$s</string>
-    <string name="set_apk_help">Viele Apps veröffentlichen für jeden Chiptyp eine eigene Datei. Open Shelf wählt die passende für diesen TV aus. Hier unterstützt: %1$s.</string>
+    <string name="set_apk_help">Viele Apps veröffentlichen für jeden Chiptyp eine eigene Datei. XV Store wählt die passende für diesen TV aus. Hier unterstützt: %1$s.</string>
     <string name="set_key">Bei neuem Signaturschlüssel</string>
     <string name="set_key_value">Update zurückhalten</string>
-    <string name="set_key_help">Jedes Release wird von den Entwicklern signiert. Wenn eine neue Datei von jemand anderem signiert ist, behält Open Shelf die aktuelle Version und installiert sie nicht. Um eine App trotzdem zuzulassen, öffne ihre Seite und wähle „Für diese App ignorieren“.</string>
+    <string name="set_key_help">Jedes Release wird von den Entwicklern signiert. Wenn eine neue Datei von jemand anderem signiert ist, behält XV Store die aktuelle Version und installiert sie nicht. Um eine App trotzdem zuzulassen, öffne ihre Seite und wähle „Für diese App ignorieren“.</string>
     <string name="set_catalog">Katalog</string>
     <string name="catalog_value">%1$s Apps · %2$s</string>
-    <string name="catalog_help">Alle Android-TV-Apps auf GitHub, die eine APK veröffentlichen und in den letzten 3 Jahren ein Release hatten. Geprüft am %1$s. Open Shelf lädt jede Woche eine neue Liste und prüft vorher ihre Signatur.</string>
+    <string name="catalog_help">Alle Android-TV-Apps auf GitHub, die eine APK veröffentlichen und in den letzten 3 Jahren ein Release hatten. Geprüft am %1$s. XV Store lädt jede Woche eine neue Liste und prüft vorher ihre Signatur.</string>
     <string name="set_stars">Apps ausblenden mit weniger Sternen als</string>
     <string name="set_stars_help">Hält ganz neue oder selten genutzte Apps aus „Entdecken“ fern. %1$s Apps sind ausgeblendet. Die Suche findet sie weiterhin über den genauen Namen.</string>
     <string name="set_streams">IPTV- und Streaming-Apps ausblenden</string>
@@ -218,12 +218,12 @@
     <string name="cache_value">%1$s · Leeren</string>
     <string name="set_cache_help">Heruntergeladene APK-Dateien werden hier zwischengespeichert, damit du sie ohne erneuten Download installieren kannst. Drücke OK zum Löschen.</string>
     <string name="set_about">Über</string>
-    <string name="about_value">Open Shelf %1$s</string>
-    <string name="about_help">Open Shelf ist Open Source unter GPL-3.0 auf github.com/wingedpanther/openshelf. App-Namen, Grafiken und Releases stammen aus den jeweiligen GitHub-Repositorys der Projekte.</string>
+    <string name="about_value">XV Store %1$s</string>
+    <string name="about_help">XV Store ist Open Source unter GPL-3.0 auf github.com/wingedpanther/openshelf. App-Namen, Grafiken und Releases stammen aus den jeweiligen GitHub-Repositorys der Projekte.</string>
     <string name="settings_footer">Version %1$s · %2$s Apps</string>
 
     <string name="self_update_title">Update verfügbar</string>
-    <string name="self_update_body">Open Shelf %2$s ist verfügbar. Du verwendest %1$s.</string>
+    <string name="self_update_body">XV Store %2$s ist verfügbar. Du verwendest %1$s.</string>
     <string name="self_update_later">Später</string>
     <string name="set_self_update">Nach Open-Shelf-Updates suchen</string>
     <string name="set_self_update_help">Prüft beim Start der App und beim Öffnen der Einstellungen auf GitHub nach einem neuen Open-Shelf-Release. Vor einem Download wirst du gefragt.</string>
@@ -236,7 +236,7 @@
     <string name="discord_body">Scanne den Code mit der Kamera deines Smartphones oder öffne den Link unten.</string>
     <string name="set_coffee">Spendier mir einen Kaffee</string>
     <string name="coffee_value">Unterstützen</string>
-    <string name="coffee_help">Open Shelf ist kostenlos, ohne Werbung und ohne Konto. Wenn es dir Zeit spart, kannst du etwas beisteuern.</string>
+    <string name="coffee_help">XV Store ist kostenlos, ohne Werbung und ohne Konto. Wenn es dir Zeit spart, kannst du etwas beisteuern.</string>
     <string name="set_mirror">Download-Spiegel</string>
     <string name="mirror_auto">Automatisch</string>
     <string name="mirror_always">Immer</string>
@@ -245,13 +245,13 @@
     <string name="whats_new">Neu in %1$s</string>
     <string name="older_title">%1$s installieren?</string>
     <string name="older_checking">Dieses Release wird auf GitHub gesucht…</string>
-    <string name="older_install_body">Open Shelf lädt %1$s aus den GitHub-Releases des Projekts herunter und installiert es. Wie bei jedem Update wird zuerst der Signaturschlüssel geprüft.</string>
+    <string name="older_install_body">XV Store lädt %1$s aus den GitHub-Releases des Projekts herunter und installiert es. Wie bei jedem Update wird zuerst der Signaturschlüssel geprüft.</string>
     <string name="back_action">Zurück zu %1$s</string>
     <string name="back_title">Zurück zu %1$s?</string>
-    <string name="back_body">Android kann nur zurückgehen, indem %1$s %2$s zuerst deinstalliert wird. Dabei werden Daten und Einstellungen gelöscht. Open Shelf lädt zuerst %3$s herunter, deinstalliert dann %2$s und installiert %3$s.</string>
+    <string name="back_body">Android kann nur zurückgehen, indem %1$s %2$s zuerst deinstalliert wird. Dabei werden Daten und Einstellungen gelöscht. XV Store lädt zuerst %3$s herunter, deinstalliert dann %2$s und installiert %3$s.</string>
     <string name="back_go">Deinstallieren und zurückgehen</string>
-    <string name="back_cancelled">Open Shelf hat die neuere Version deinstalliert, aber die Installation wurde abgebrochen. Tippe auf Installieren, um die App wiederherzustellen.</string>
-    <string name="older_no_apk">Dieses Release enthält keine APK, die Open Shelf installieren kann.</string>
+    <string name="back_cancelled">XV Store hat die neuere Version deinstalliert, aber die Installation wurde abgebrochen. Tippe auf Installieren, um die App wiederherzustellen.</string>
+    <string name="older_no_apk">Dieses Release enthält keine APK, die XV Store installieren kann.</string>
     <string name="older_failed">GitHub konnte nicht erreicht werden. Versuche es in einer Minute erneut.</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="whats_new_short">Was ist neu</string>
@@ -272,7 +272,7 @@
     <string name="unsupported_title">Auf diesem Fernseher nicht installierbar</string>
     <string name="unsupported_android">%1$s braucht %2$s oder neuer. Dieser Fernseher hat %3$s.</string>
     <string name="unsupported_cpu">%1$s gibt es nur für %2$s. Dieser Fernseher hat einen %3$s-Prozessor.</string>
-    <string name="err_install_timeout">Android hat nicht geantwortet, deshalb wartet Open Shelf nicht mehr. Manche Fernseher blockieren Installationen, die eine App startet. Versuche es noch einmal oder installiere die APK per adb vom Computer.</string>
+    <string name="err_install_timeout">Android hat nicht geantwortet, deshalb wartet XV Store nicht mehr. Manche Fernseher blockieren Installationen, die eine App startet. Versuche es noch einmal oder installiere die APK per adb vom Computer.</string>
     <string name="set_report">Problem melden</string>
     <string name="report_help">Zeigt einen Code zum Scannen mit dem Handy. Er öffnet ein neues GitHub-Issue, in dem Modell, Android-Version und Open-Shelf-Version schon eingetragen sind.</string>
     <string name="report_title">Problem melden</string>
@@ -291,7 +291,7 @@
     <string name="help_title">App-Installationen erlauben</string>
     <string name="help_step1">Öffne die Einstellungen des Fernsehers und suche nach Unbekannte Quellen oder Unbekannte Apps installieren.</string>
     <string name="help_step2">Bei Google TV unter Apps > Sicherheit &amp; Einschränkungen. Bei anderen Android-TVs unter Geräteeinstellungen > Sicherheit &amp; Einschränkungen.</string>
-    <string name="help_step3">Schalte es für Open Shelf ein, komm zurück und drücke noch einmal Installieren.</string>
+    <string name="help_step3">Schalte es für XV Store ein, komm zurück und drücke noch einmal Installieren.</string>
     <string name="help_fire">Bei Fire TV unter Mein Fire TV > Entwickleroptionen > Unbekannte Apps installieren.</string>
     <string name="help_operator">Boxen von TV- und Internetanbietern blockieren oft Installationen aus Apps. Wenn die Schritte oben nicht helfen, installiere die APK per adb vom Computer.</string>
     <string name="help_more">Scannen für mehr Hilfe zu diesem Fernseher</string>
@@ -300,7 +300,7 @@
     <string name="pin_short">Mindestens 4 Ziffern</string>
     <string name="pin_wrong">Falsche PIN</string>
     <string name="set_pin">Eltern-PIN</string>
-    <string name="set_pin_help">Fragt vor jeder Installation, jedem Update und jeder Deinstallation nach einer PIN. Nach der richtigen PIN fragt Open Shelf 10 Minuten lang nicht mehr. OK drücken zum Festlegen oder Entfernen.</string>
+    <string name="set_pin_help">Fragt vor jeder Installation, jedem Update und jeder Deinstallation nach einer PIN. Nach der richtigen PIN fragt XV Store 10 Minuten lang nicht mehr. OK drücken zum Festlegen oder Entfernen.</string>
     <string name="pin_turn_off">PIN eingeben, um sie auszuschalten</string>
     <string name="pin_new">Wähle eine PIN mit 4 bis 6 Ziffern</string>
     <string name="pin_again">Dieselbe PIN noch einmal eingeben</string>
@@ -316,13 +316,13 @@
     <string name="pack_failed">Nicht installiert</string>
     <string name="unsupported_short">Läuft hier nicht</string>
     <string name="set_backup">Meine Apps sichern</string>
-    <string name="backup_help">Zeigt einen Code für jede App, die du über Open Shelf installiert hast. Bewahre ihn auf dem Handy auf und gib ihn auf einem neuen Fernseher unter Apps wiederherstellen ein.</string>
+    <string name="backup_help">Zeigt einen Code für jede App, die du über XV Store installiert hast. Bewahre ihn auf dem Handy auf und gib ihn auf einem neuen Fernseher unter Apps wiederherstellen ein.</string>
     <string name="set_restore">Apps wiederherstellen</string>
     <string name="restore_value">Codes eingeben</string>
-    <string name="restore_help">Gib die Codes aus einer Sicherung oder einem Paket ein, und Open Shelf zeigt diese Apps zum Installieren.</string>
+    <string name="restore_help">Gib die Codes aus einer Sicherung oder einem Paket ein, und XV Store zeigt diese Apps zum Installieren.</string>
     <string name="backup_title">Deine Apps</string>
     <string name="backup_body">Scanne den QR-Code, um die Liste aufs Handy zu holen, oder schreib die Codes auf. Auf einem neuen Fernseher: Einstellungen, dann Apps wiederherstellen, und die Codes eingeben.</string>
-    <string name="backup_empty">Noch keine Apps aus Open Shelf auf diesem Fernseher.</string>
+    <string name="backup_empty">Noch keine Apps aus XV Store auf diesem Fernseher.</string>
     <string name="set_pack">Paket erstellen</string>
     <string name="pack_value">Apps wählen</string>
     <string name="pack_help">Wähle Apps von diesem Fernseher und teile sie als Paket. Wer den Code unter Apps wiederherstellen eingibt, bekommt dieselben Apps.</string>
@@ -347,7 +347,7 @@
     <string name="direct_looking">Suche %1$s…</string>
     <string name="direct_failed">Dort gibt es kein Release mit APK.</string>
     <string name="direct_note">Nicht in der Open-Shelf-Liste.</string>
-    <string name="direct_warning">Nicht in der Open-Shelf-Liste, also hat niemand geprüft, ob sie für Fernseher gemacht ist. Nach der Installation hält Open Shelf sie aktuell.</string>
+    <string name="direct_warning">Nicht in der Open-Shelf-Liste, also hat niemand geprüft, ob sie für Fernseher gemacht ist. Nach der Installation hält XV Store sie aktuell.</string>
     <string name="set_phone">Handy als Fernbedienung</string>
     <string name="phone_value">Öffnen</string>
     <string name="phone_help">Suche Apps auf dem Handy aus, und der Fernseher installiert sie. Das Handy muss im selben WLAN sein.</string>
@@ -369,6 +369,6 @@
     <string name="vt_flagged">%1$d von %2$d Scannern schlagen an</string>
     <string name="vt_title">VirusTotal-Bericht</string>
     <string name="vt_body">VirusTotal hat %1$s am %2$s geprüft. %3$s. Scanne den Code mit dem Handy, um den ganzen Bericht zu sehen.</string>
-    <string name="vt_body_unscanned">Open Shelf hat %1$s noch nicht bei VirusTotal nachgeschlagen. Scanne den Code mit dem Handy, um es dort zu prüfen.</string>
+    <string name="vt_body_unscanned">XV Store hat %1$s noch nicht bei VirusTotal nachgeschlagen. Scanne den Code mit dem Handy, um es dort zu prüfen.</string>
     <string name="upload_note">Vom Handy gesendet</string>
 </resources>

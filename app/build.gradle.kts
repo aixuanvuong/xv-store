@@ -10,15 +10,15 @@ val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }?.l
 }
 
 android {
-    namespace = "io.github.wingedpanther.openshelf"
+    namespace = "vn.xuanvuong.xvstore"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.wingedpanther.openshelf"
+        applicationId = "vn.xuanvuong.xvstore"
         minSdk = 23
         targetSdk = 36
-        versionCode = 25
-        versionName = "0.14.1"
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     signingConfigs {

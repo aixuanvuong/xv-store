@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Shelf on your TV</title>
+<title>XV Store on your TV</title>
 <style>
 :root { --wall: #fafaf8; --deep: #f2f2ee; --mat: #fff; --ink: #1d1d1f; --ink2: #3a3a3c; --stone: #6e6e73; --hair: #e3e3de; --accent: #3f6f55; --on: #fff; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --wall: #121211; --deep: #1a1a18; --mat: #222220; --ink: #f2f2ee; --ink2: #cfcfc9; --stone: #9c9c96; --hair: #2e2e2b; --accent: #7db592; --on: #121211; } }
@@ -32,7 +32,7 @@ a { color: var(--accent); }
 </head>
 <body>
 <main>
-  <h1>Open Shelf</h1>
+  <h1>XV Store</h1>
   <p class="sub">Pick an app here and your TV installs it. Android asks you to confirm each new app on the TV, so keep the remote nearby.</p>
   <input id="q" type="search" placeholder="Search apps or type codes" autocomplete="off">
   <div class="list" id="list"></div>
@@ -40,13 +40,13 @@ a { color: var(--accent); }
   <div class="list" id="sent"><div class="note">Nothing yet.</div></div>
   <h2>Not in the list?</h2>
   <div class="gh"><input id="repo" placeholder="github.com/owner/repo" autocapitalize="off" autocorrect="off"><button id="go">Install</button></div>
-  <div class="note" id="ghnote">Open Shelf takes the newest APK from that repository’s releases. It can’t check that the app is made for TV.</div>
+  <div class="note" id="ghnote">XV Store takes the newest APK from that repository’s releases. It can’t check that the app is made for TV.</div>
   <h2>Send an APK from this phone</h2>
   <div class="gh"><input id="file" type="file" accept=".apk,application/vnd.android.package-archive"><button id="send">Send</button></div>
   <div class="note" id="filenote">Pick an .apk file and your TV installs it. Android asks you to confirm on the TV first. Split bundles (.apks, .xapk) won’t work.</div>
   <h2>GitHub token</h2>
   <div class="gh"><input id="ghtoken" type="password" placeholder="github_pat_… or ghp_…" autocapitalize="off" autocorrect="off" autocomplete="off"><button id="savetoken">Save</button><button id="droptoken" hidden>Remove</button></div>
-  <div class="note" id="tokennote">Optional. Without a token, GitHub allows 60 lookups an hour for release notes, older versions and owner/repo installs. With one it allows 5,000. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a> without adding any permissions, then paste it here. Open Shelf only sends it to GitHub.</div>
+  <div class="note" id="tokennote">Optional. Without a token, GitHub allows 60 lookups an hour for release notes, older versions and owner/repo installs. With one it allows 5,000. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a> without adding any permissions, then paste it here. XV Store only sends it to GitHub.</div>
 </main>
 <script>
 const token = new URLSearchParams(location.search).get("t") || "";

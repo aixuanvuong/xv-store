@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "open-shelf"
+rootProject.name = "xv-store"
 include(":app")

@@ -53,7 +53,7 @@
     <string name="action_update">Güncelle</string>
     <string name="action_open">Aç</string>
 
-    <string name="err_allow_install">Open Shelf\'in uygulama yüklemesine izin verin, ardından tekrar Yükle\'ye basın.</string>
+    <string name="err_allow_install">XV Store\'in uygulama yüklemesine izin verin, ardından tekrar Yükle\'ye basın.</string>
     <string name="err_allow_install_stuck">Anahtar açılmıyorsa bilgisayardan şu komutu çalıştırın: adb shell appops set %1$s REQUEST_INSTALL_PACKAGES allow</string>
     <string name="err_generic">Bir sorun oluştu. Tekrar deneyin.</string>
     <string name="err_download_http">İndirme başarısız oldu (HTTP %1$d). Tekrar deneyin.</string>
@@ -62,8 +62,8 @@
     <string name="err_conflict">Yüklü olan kopya başka bir anahtarla imzalanmış. Önce onu kaldırın, ardından buradan yükleyin.</string>
     <string name="err_storage">Bu TV\'de yeterli alan yok.</string>
     <string name="err_incompatible">Bu sürüm bu TV\'de çalışmıyor.</string>
-    <string name="err_hash">Bu indirme Open Shelf\'in beklediği dosyayla eşleşmedi, bu yüzden silindi ve hiçbir şey yüklenmedi. Tekrar deneyin.</string>
-    <string name="held_key_changed">Bu dosya, Open Shelf\'in %1$s için kaydettiğinden farklı bir anahtarla imzalanmış. İnceleme için bekletiliyor.</string>
+    <string name="err_hash">Bu indirme XV Store\'in beklediği dosyayla eşleşmedi, bu yüzden silindi ve hiçbir şey yüklenmedi. Tekrar deneyin.</string>
+    <string name="held_key_changed">Bu dosya, XV Store\'in %1$s için kaydettiğinden farklı bir anahtarla imzalanmış. İnceleme için bekletiliyor.</string>
     <string name="held_sibling">Bu TV\'deki %1$s, %2$s yapımıdır. Önce onu kaldırın, ardından bunu yükleyin.</string>
     <string name="held_other_build">Bu TV\'deki %1$s başka bir yapım kaynağından geldi. Android bu dosyayla güncelleyemez.</string>
 
@@ -79,7 +79,7 @@
     <string name="view_app">Uygulamayı görüntüle</string>
     <string name="row_tv">TV İçin Tasarlandı</string>
     <string name="row_tv_sub">TV arayüz grafiklerine sahip uygulamalar</string>
-    <string name="row_new">Open Shelf\'e Yeni Eklenenler</string>
+    <string name="row_new">XV Store\'e Yeni Eklenenler</string>
     <string name="row_new_sub">son iki ayda eklendi</string>
     <string name="news_one">1 yeni uygulama eklendi: %1$s.</string>
     <plurals name="news_many">
@@ -89,7 +89,7 @@
     <string name="news_and">%1$s ve %2$s</string>
     <string name="news_see">Yeni uygulamaları gör</string>
     <string name="news_title">Yeni uygulamalar</string>
-    <string name="news_body">Open Shelf listeyi son güncellediğinden beri eklendi.</string>
+    <string name="news_body">XV Store listeyi son güncellediğinden beri eklendi.</string>
     <string name="row_recent">Son güncellenenler</string>
     <string name="row_recent_sub">GitHub\'daki yeni sürümler</string>
     <string name="row_starred">En çok yıldız alanlar</string>
@@ -169,14 +169,14 @@
         <item quantity="other">%1$d güncelleme hazır</item>
     </plurals>
     <string name="held_count">%1$d inceleme için bekletiliyor</string>
-    <string name="from_shelf_count">%1$d Open Shelf üzerinden</string>
+    <string name="from_shelf_count">%1$d XV Store üzerinden</string>
     <plurals name="other_apps">
         <item quantity="one">Bu TV\'deki diğer %1$d uygulama</item>
         <item quantity="other">Bu TV\'deki diğer %1$d uygulama</item>
     </plurals>
     <string name="update_all">Tümünü güncelle</string>
-    <string name="section_from_shelf">Open Shelf\'ten</string>
-    <string name="mine_empty">Open Shelf üzerinden yüklediğiniz uygulamalar güncellemeleriyle birlikte burada görünür.</string>
+    <string name="section_from_shelf">XV Store\'ten</string>
+    <string name="mine_empty">XV Store üzerinden yüklediğiniz uygulamalar güncellemeleriyle birlikte burada görünür.</string>
     <string name="find_app">Uygulama bul</string>
     <string name="held_sub">%1$s · farklı bir anahtarla imzalanmış</string>
     <string name="update_held">Güncelleme bekletildi</string>
@@ -185,29 +185,29 @@
     <string name="up_to_date">Güncel</string>
     <string name="details">Ayrıntılar</string>
     <string name="section_other">Bu TV\'deki diğer uygulamalar</string>
-    <string name="not_in_list">Open Shelf listesinde yok</string>
-    <string name="other_listed">Open Shelf kendi yapımına sahip</string>
-    <string name="other_view">Open Shelf\'te görüntüle</string>
+    <string name="not_in_list">XV Store listesinde yok</string>
+    <string name="other_listed">XV Store kendi yapımına sahip</string>
+    <string name="other_view">XV Store\'te görüntüle</string>
 
     <string name="set_accent">Vurgu rengi</string>
     <string name="set_accent_help">Odak çerçevesini, seçili düğmeyi ve yüklü uygulamaları belirten noktayı renklendirir. Sıradakine geçmek için OK tuşuna basın.</string>
     <string name="set_appearance">Görünüm</string>
     <string name="set_language">Dil</string>
-    <string name="set_language_help">TV ile eşle seçeneği, Open Shelf destekliyorsa TV\'nin kendi dilini, desteklemiyorsa İngilizceyi kullanır. Uygulama açıklamaları İngilizce kalır. Değiştirmek için OK tuşuna basın.</string>
+    <string name="set_language_help">TV ile eşle seçeneği, XV Store destekliyorsa TV\'nin kendi dilini, desteklemiyorsa İngilizceyi kullanır. Uygulama açıklamaları İngilizce kalır. Değiştirmek için OK tuşuna basın.</string>
     <string name="set_appearance_help">Açık tema rafı beyaz bir duvara, Koyu tema ise akşamlar için antrasit bir duvara asar. TV ile eşle seçeneği TV\'nin kendi koyu tema ayarını takip eder. Değiştirmek için OK tuşuna basın.</string>
-    <string name="set_install">Open Shelf üzerinden uygulama yükleme</string>
+    <string name="set_install">XV Store üzerinden uygulama yükleme</string>
     <string name="allowed">İzin verildi</string>
     <string name="not_allowed">Henüz izin verilmedi</string>
-    <string name="set_install_help">Android buna bir kez izin vermenizi ister. Ardından Open Shelf uygulamaları yükleyebilir ve güncelleyebilir; her yüklemede sizden onay istenir.</string>
+    <string name="set_install_help">Android buna bir kez izin vermenizi ister. Ardından XV Store uygulamaları yükleyebilir ve güncelleyebilir; her yüklemede sizden onay istenir.</string>
     <string name="set_apk">APK türü</string>
     <string name="apk_auto">Otomatik · %1$s</string>
-    <string name="set_apk_help">Birçok uygulama her yonga türü için farklı bir dosya yayınlar. Open Shelf bu TV\'ye en uygun olanı seçer. Desteklenen: %1$s.</string>
+    <string name="set_apk_help">Birçok uygulama her yonga türü için farklı bir dosya yayınlar. XV Store bu TV\'ye en uygun olanı seçer. Desteklenen: %1$s.</string>
     <string name="set_key">Uygulamanın imzalama anahtarı değişirse</string>
     <string name="set_key_value">Güncellemeyi beklet</string>
-    <string name="set_key_help">Her sürüm geliştiricisi tarafından imzalanır. Yeni bir dosya başkası tarafından imzalanmışsa Open Shelf mevcut sürümünüzü korur ve yenisini yüklemez. Yine de izin vermek için uygulamanın sayfasını açıp Bu uygulama için yoksay\'ı seçin.</string>
+    <string name="set_key_help">Her sürüm geliştiricisi tarafından imzalanır. Yeni bir dosya başkası tarafından imzalanmışsa XV Store mevcut sürümünüzü korur ve yenisini yüklemez. Yine de izin vermek için uygulamanın sayfasını açıp Bu uygulama için yoksay\'ı seçin.</string>
     <string name="set_catalog">Katalog</string>
     <string name="catalog_value">%1$s uygulama · %2$s</string>
-    <string name="catalog_help">GitHub\'da APK yayınlayan ve son 3 yılda sürüm çıkarmış tüm Android TV uygulamaları. Son kontrol: %1$s. Open Shelf her hafta yeni bir liste indirir ve kullanmadan önce imzasını denetler.</string>
+    <string name="catalog_help">GitHub\'da APK yayınlayan ve son 3 yılda sürüm çıkarmış tüm Android TV uygulamaları. Son kontrol: %1$s. XV Store her hafta yeni bir liste indirir ve kullanmadan önce imzasını denetler.</string>
     <string name="set_stars">Şundan daha az yıldıza sahip olanları gizle:</string>
     <string name="set_stars_help">Çok yeni veya az kullanılan uygulamaları Keşfet ekranından uzak tutar. %1$s uygulama gizlendi. Arama yaptığınızda tam adlarıyla yine de bulunabilirler.</string>
     <string name="set_streams">IPTV ve yayın uygulamalarını gizle</string>
@@ -218,25 +218,25 @@
     <string name="cache_value">%1$s · Temizle</string>
     <string name="set_cache_help">İndirilen APK dosyaları burada saklanır; böylece tekrar indirmeye gerek kalmadan yeniden yükleyebilirsiniz. Temizlemek için OK tuşuna basın.</string>
     <string name="set_about">Hakkında</string>
-    <string name="about_value">Open Shelf %1$s</string>
-    <string name="about_help">Open Shelf, github.com/wingedpanther/openshelf adresinde GPL-3.0 lisansıyla açık kaynaklıdır. Uygulama adları, görseller ve sürümler ilgili projelerin GitHub depolarından alınır.</string>
+    <string name="about_value">XV Store %1$s</string>
+    <string name="about_help">XV Store, github.com/wingedpanther/openshelf adresinde GPL-3.0 lisansıyla açık kaynaklıdır. Uygulama adları, görseller ve sürümler ilgili projelerin GitHub depolarından alınır.</string>
     <string name="settings_footer">Sürüm %1$s · %2$s uygulama</string>
 
     <string name="self_update_title">Güncelleme mevcut</string>
-    <string name="self_update_body">Open Shelf %2$s mevcut. Şu anki sürümünüz: %1$s.</string>
+    <string name="self_update_body">XV Store %2$s mevcut. Şu anki sürümünüz: %1$s.</string>
     <string name="self_update_later">Daha sonra</string>
-    <string name="set_self_update">Open Shelf güncellemelerini kontrol et</string>
-    <string name="set_self_update_help">Uygulama ya da Ayarlar açıldığında GitHub\'da yeni bir Open Shelf sürümü olup olmadığını denetler. İndirme başlamadan önce onay istenir.</string>
+    <string name="set_self_update">XV Store güncellemelerini kontrol et</string>
+    <string name="set_self_update_help">Uygulama ya da Ayarlar açıldığında GitHub\'da yeni bir XV Store sürümü olup olmadığını denetler. İndirme başlamadan önce onay istenir.</string>
     <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="set_discord">Discord</string>
     <string name="discord_value">Katıl</string>
     <string name="discord_help">Sorular, uygulama önerileri ve sürüm haberleri. Hata bildirimleri yine GitHub sorunları (Issues) üzerinden yapılır.</string>
-    <string name="discord_title">Open Shelf Discord\'a Katılın</string>
+    <string name="discord_title">XV Store Discord\'a Katılın</string>
     <string name="discord_body">Kodu telefonunuzun kamerasıyla tarayın veya aşağıdaki bağlantıyı tarayıcınıza yazın.</string>
     <string name="set_coffee">Bana bir kahve ısmarla</string>
     <string name="coffee_value">Destekle</string>
-    <string name="coffee_help">Open Shelf ücretsizdir, reklam ya da hesap yoktur. İşinize yaradıysa katkıda bulunabilirsiniz.</string>
+    <string name="coffee_help">XV Store ücretsizdir, reklam ya da hesap yoktur. İşinize yaradıysa katkıda bulunabilirsiniz.</string>
     <string name="set_mirror">İndirme aynası</string>
     <string name="mirror_auto">Otomatik</string>
     <string name="mirror_always">Her zaman</string>
@@ -245,13 +245,13 @@
     <string name="whats_new">%1$s sürümündeki yenilikler</string>
     <string name="older_title">%1$s yüklensin mi?</string>
     <string name="older_checking">Bu sürüm GitHub\'da aranıyor…</string>
-    <string name="older_install_body">Open Shelf %1$s sürümünü projenin GitHub sürümlerinden indirir ve yükler. Her güncellemede olduğu gibi önce imzalama anahtarını doğrular.</string>
+    <string name="older_install_body">XV Store %1$s sürümünü projenin GitHub sürümlerinden indirir ve yükler. Her güncellemede olduğu gibi önce imzalama anahtarını doğrular.</string>
     <string name="back_action">%1$s sürümüne dön</string>
     <string name="back_title">%1$s sürümüne dönülsün mü?</string>
-    <string name="back_body">Android yalnızca önce %1$s %2$s uygulamasını kaldırarak geri dönebilir; bu işlem verilerini ve ayarlarını siler. Open Shelf önce %3$s sürümünü indirir, ardından %2$s sürümünü kaldırır ve %3$s sürümünü yükler.</string>
+    <string name="back_body">Android yalnızca önce %1$s %2$s uygulamasını kaldırarak geri dönebilir; bu işlem verilerini ve ayarlarını siler. XV Store önce %3$s sürümünü indirir, ardından %2$s sürümünü kaldırır ve %3$s sürümünü yükler.</string>
     <string name="back_go">Kaldır ve geri dön</string>
-    <string name="back_cancelled">Open Shelf daha yeni sürümü kaldırdı, ancak yükleme iptal edildi. Uygulamayı geri getirmek için Yükle\'ye basın.</string>
-    <string name="older_no_apk">Bu sürümde Open Shelf\'in yükleyebileceği bir APK bulunmuyor.</string>
+    <string name="back_cancelled">XV Store daha yeni sürümü kaldırdı, ancak yükleme iptal edildi. Uygulamayı geri getirmek için Yükle\'ye basın.</string>
+    <string name="older_no_apk">Bu sürümde XV Store\'in yükleyebileceği bir APK bulunmuyor.</string>
     <string name="older_failed">GitHub\'a ulaşılamadı. Bir dakika sonra tekrar deneyin.</string>
     <string name="action_cancel">İptal</string>
     <string name="whats_new_short">Yenilikler</string>
@@ -272,9 +272,9 @@
     <string name="unsupported_title">Bu TV\'ye yüklenemiyor</string>
     <string name="unsupported_android">%1$s için %2$s veya daha yenisi gerekir. Bu TV %3$s çalıştırıyor.</string>
     <string name="unsupported_cpu">%1$s yalnızca %2$s için yapılara sahip. Bu TV\'de %3$s işlemci var.</string>
-    <string name="err_install_timeout">Android yanıt vermediği için Open Shelf beklemeyi durdurdu. Bazı TV\'ler uygulamaların başlattığı yüklemeleri engeller. Tekrar deneyin veya APK\'yı bilgisayardan adb ile yükleyin.</string>
+    <string name="err_install_timeout">Android yanıt vermediği için XV Store beklemeyi durdurdu. Bazı TV\'ler uygulamaların başlattığı yüklemeleri engeller. Tekrar deneyin veya APK\'yı bilgisayardan adb ile yükleyin.</string>
     <string name="set_report">Sorun bildir</string>
-    <string name="report_help">Telefonunuzla tarayabileceğiniz bir kod gösterir. Bu TV\'nin modeli, Android sürümü ve Open Shelf sürümü doldurulmuş olarak yeni bir GitHub sorunu açar.</string>
+    <string name="report_help">Telefonunuzla tarayabileceğiniz bir kod gösterir. Bu TV\'nin modeli, Android sürümü ve XV Store sürümü doldurulmuş olarak yeni bir GitHub sorunu açar.</string>
     <string name="report_title">Sorun bildir</string>
     <string name="report_body">Kodu telefonunuzun kamerasıyla tarayın. Bu ayrıntılar doldurulmuş olarak yeni bir GitHub sorunu açılır. Ardından yaşadığınız sorunu açıklayın.</string>
     <string name="report_tv">TV</string>
@@ -291,7 +291,7 @@
     <string name="help_title">Bu TV\'nin uygulama yüklemesine izin verin</string>
     <string name="help_step1">TV Ayarları\'nı açın ve Bilinmeyen kaynaklar veya Bilinmeyen uygulamaları yükle seçeneğini bulun.</string>
     <string name="help_step2">Google TV\'de bu ayar Uygulamalar > Güvenlik ve kısıtlamalar altındadır. Diğer Android TV\'lerde Cihaz Tercihleri > Güvenlik ve kısıtlamalar altındadır.</string>
-    <string name="help_step3">Open Shelf için bu ayarı açın, ardından buraya dönüp tekrar Yükle\'ye basın.</string>
+    <string name="help_step3">XV Store için bu ayarı açın, ardından buraya dönüp tekrar Yükle\'ye basın.</string>
     <string name="help_fire">Fire TV\'de bu ayar Fire TV\'m > Geliştirici seçenekleri > Bilinmeyen uygulamaları yükle altındadır.</string>
     <string name="help_operator">TV ve internet operatör kutuları genellikle uygulamalardan yüklemeyi engeller. Yukarıdaki adımlar işe yaramazsa APK\'yı bilgisayardan adb ile yükleyin.</string>
     <string name="help_more">Bu TV ile ilgili daha fazla yardım için telefonunuzla tarayın</string>
@@ -300,7 +300,7 @@
     <string name="pin_short">En az 4 basamak kullanın</string>
     <string name="pin_wrong">Yanlış PIN</string>
     <string name="set_pin">Ebeveyn PIN\'i</string>
-    <string name="set_pin_help">Herhangi bir uygulama yüklenmeden, güncellenmeden veya kaldırılmadan önce PIN sorar. Doğru PIN girildikten sonra Open Shelf 10 dakika boyunca tekrar sormaz. Ayarlamak veya kaldırmak için OK tuşuna basın.</string>
+    <string name="set_pin_help">Herhangi bir uygulama yüklenmeden, güncellenmeden veya kaldırılmadan önce PIN sorar. Doğru PIN girildikten sonra XV Store 10 dakika boyunca tekrar sormaz. Ayarlamak veya kaldırmak için OK tuşuna basın.</string>
     <string name="pin_turn_off">Kapatmak için PIN\'i girin</string>
     <string name="pin_new">4 ila 6 basamaklı bir PIN belirleyin</string>
     <string name="pin_again">Aynı PIN\'i tekrar girin</string>
@@ -316,13 +316,13 @@
     <string name="pack_failed">Yüklenemedi</string>
     <string name="unsupported_short">Burada çalışmaz</string>
     <string name="set_backup">Uygulamalarımı yedekle</string>
-    <string name="backup_help">Open Shelf üzerinden yüklediğiniz her uygulama için bir kod gösterir. Bunları telefonunuza kaydedin, ardından yeni bir TV\'de Uygulamaları geri yükle bölümüne yazın.</string>
+    <string name="backup_help">XV Store üzerinden yüklediğiniz her uygulama için bir kod gösterir. Bunları telefonunuza kaydedin, ardından yeni bir TV\'de Uygulamaları geri yükle bölümüne yazın.</string>
     <string name="set_restore">Uygulamaları geri yükle</string>
     <string name="restore_value">Kodları girin</string>
-    <string name="restore_help">Bir yedekten veya paketten aldığınız kodları yazın; Open Shelf bu uygulamaları yüklemeye hazır şekilde listeler.</string>
+    <string name="restore_help">Bir yedekten veya paketten aldığınız kodları yazın; XV Store bu uygulamaları yüklemeye hazır şekilde listeler.</string>
     <string name="backup_title">Uygulamalarınız</string>
     <string name="backup_body">Bu listeyi telefonunuzda tutmak için QR kodu tarayın veya kodları bir yere not edin. Yeni bir TV\'de Ayarlar > Uygulamaları geri yükle bölümüne gidip bunları yazın.</string>
-    <string name="backup_empty">Bu TV\'de henüz Open Shelf üzerinden yüklenmiş uygulama yok.</string>
+    <string name="backup_empty">Bu TV\'de henüz XV Store üzerinden yüklenmiş uygulama yok.</string>
     <string name="set_pack">Paket oluştur</string>
     <string name="pack_value">Uygulama seç</string>
     <string name="pack_help">Bu TV\'deki uygulamaları seçip paket olarak paylaşın. Kodunu Uygulamaları geri yükle bölümüne yazan herkes aynı uygulamaları alır.</string>
@@ -346,8 +346,8 @@
     <string name="direct_lookup">%1$s uygulamasını GitHub\'da ara</string>
     <string name="direct_looking">%1$s aranıyor…</string>
     <string name="direct_failed">Orada APK içeren bir sürüm bulunamadı.</string>
-    <string name="direct_note">Open Shelf listesinde yer almıyor.</string>
-    <string name="direct_warning">Open Shelf listesinde yer almıyor; bu nedenle TV için optimize edilip edilmediği denetlenmedi. Yükledikten sonra Open Shelf onu güncel tutmaya devam eder.</string>
+    <string name="direct_note">XV Store listesinde yer almıyor.</string>
+    <string name="direct_warning">XV Store listesinde yer almıyor; bu nedenle TV için optimize edilip edilmediği denetlenmedi. Yükledikten sonra XV Store onu güncel tutmaya devam eder.</string>
     <string name="set_phone">Telefon yardımcısı</string>
     <string name="phone_value">Aç</string>
     <string name="phone_help">Uygulamaları telefonunuzdan arayıp seçin, TV otomatik yüklesin. Telefonunuzun aynı Wi-Fi ağında olması gerekir.</string>
@@ -369,6 +369,6 @@
     <string name="vt_flagged">%1$d / %2$d tarayıcı uyarı verdi</string>
     <string name="vt_title">VirusTotal raporu</string>
     <string name="vt_body">VirusTotal, %1$s dosyasını %2$s tarihinde denetledi. %3$s. Raporun tamamını görmek için kodu telefonunuzla tarayın.</string>
-    <string name="vt_body_unscanned">Open Shelf henüz %1$s için VirusTotal kontrolü yapmadı. Orada kontrol etmek için kodu telefonunuzla tarayın.</string>
+    <string name="vt_body_unscanned">XV Store henüz %1$s için VirusTotal kontrolü yapmadı. Orada kontrol etmek için kodu telefonunuzla tarayın.</string>
     <string name="upload_note">Telefonunuzdan gönderildi</string>
 </resources>

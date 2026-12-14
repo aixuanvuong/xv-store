@@ -31,7 +31,7 @@
     </queries>
 
     <application
-        android:label="Open Shelf"
+        android:label="XV Store"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/banner"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
@@ -52,7 +52,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="openshelf" />
+                <data android:scheme="xvstore" />
             </intent-filter>
         </activity>
 
