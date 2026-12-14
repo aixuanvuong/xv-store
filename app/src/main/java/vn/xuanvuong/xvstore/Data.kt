@@ -76,8 +76,10 @@ data class App(
     val perms: List<String> = emptyList(),
     val trend: Int = 0,
     val code: Int? = null,
+    val source: String = "github",
 ) {
     val runsHere: Boolean get() = unsupported(this) == null
+    val playStore: Boolean get() = source == "playstore"
 }
 
 data class Pack(val id: String, val title: String, val repos: List<String>, val by: String? = null) {
@@ -107,7 +109,7 @@ object Catalog {
             val fetched = runCatching { JSONObject(CatalogUpdate.file(ctx).readText()) }.getOrNull()
             val root = if (fetched != null && fetched.getString("generated") > bundled.getString("generated")) fetched else bundled
             val list = root.getJSONArray("apps")
-            root to (0 until list.length()).map { parse(list.getJSONObject(it)) }.filter { it.apks.isNotEmpty() }
+            root to (0 until list.length()).map { parse(list.getJSONObject(it)) }.filter { it.apks.isNotEmpty() || it.playStore }
         }
         generated = root.getString("generated")
         trendSince = root.optString("trendSince").ifEmpty { null }
@@ -125,27 +127,30 @@ object Catalog {
         val art = o.optJSONObject("art") ?: JSONObject()
         val shots = art.optJSONArray("shots")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
         return App(
-            id = o.getString("id"), repo = o.getString("repo"), name = o.getString("name"),
-            pkg = o.getString("package"), versionCode = o.getLong("versionCode"), versionName = o.str("versionName"),
+            id = o.optString("id").ifEmpty { o.getString("package") },
+            repo = o.optString("repo").ifEmpty { "playstore/" + o.getString("package") },
+            name = o.getString("name"),
+            pkg = o.getString("package"), versionCode = o.optLong("versionCode"), versionName = o.str("versionName"),
             minSdk = if (o.has("minSdk") && !o.isNull("minSdk")) o.getInt("minSdk") else null,
-            room = o.getString("room"), note = o.getString("note"), desc = o.optString("desc"),
-            maker = o.getString("maker"), stars = o.getInt("stars"), licence = o.str("licence"),
+            room = o.getString("room"), note = o.optString("note"), desc = o.optString("desc"),
+            maker = o.optString("maker"), stars = o.optInt("stars"), licence = o.str("licence"),
             archived = o.optBoolean("archived"),
             streams = STREAMS.containsMatchIn(listOf(o.getString("name"), o.getString("note"), o.optString("desc"), o.getString("repo"), o.getString("package"), o.optJSONArray("topics")?.toString().orEmpty()).joinToString(" ")),
-            version = o.getString("version"), date = o.getString("date"),
+            version = o.optString("version"), date = o.optString("date"),
             certSha256 = o.str("certSha256"),
             art = AppArt(art.str("banner"), art.str("feature"), art.str("icon"), shots),
-            apks = o.getJSONArray("apks").objects().map {
+            apks = o.optJSONArray("apks")?.objects().orEmpty().map {
                 Apk(
                     it.getString("name"), it.getString("abi").let { a -> if (a == "any") abiOf(it.getString("name")) else a }, it.getString("url"), it.getLong("size"),
                     it.str("sha256"), it.optJSONObject("vt")?.let { v -> Scan(v.getInt("bad"), v.getInt("of"), v.getString("on")) },
                 )
             },
-            releases = o.getJSONArray("releases").objects().map { Release(it.getString("tag"), it.getString("date")) },
+            releases = o.optJSONArray("releases")?.objects().orEmpty().map { Release(it.getString("tag"), it.optString("date")) },
             forkOf = o.str("forkOf"), parentStars = o.optInt("parentStars"), added = o.str("added"), basedOn = o.str("basedOn"),
             pushed = o.str("pushed"), downloads = o.optInt("downloads"),
             perms = o.optJSONArray("perms")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
             trend = o.optInt("trend"), code = if (o.has("code")) o.getInt("code") else null,
+            source = o.optString("source").ifEmpty { "github" },
         )
     }
 
@@ -158,7 +163,7 @@ object Catalog {
         return visible.filter { (it.added ?: "") >= since }.sortedWith(compareByDescending<App> { it.added }.thenByDescending { it.stars })
     }
 
-    val visible: List<App> get() = apps.filter { (it.stars >= Prefs.minStars || it.parentStars >= Prefs.minStars) && shown(it) }
+    val visible: List<App> get() = apps.filter { (it.playStore || it.stars >= Prefs.minStars || it.parentStars >= Prefs.minStars) && shown(it) }
 
     fun trending(): List<App> = visible.filter { it.trend > 0 }.sortedByDescending { it.trend }
 
@@ -675,7 +680,7 @@ object Images {
 }
 
 data class Installed(val versionCode: Long, val versionName: String?, val certs: Set<String>, val system: Boolean = false) {
-    fun behind(a: App): Boolean = versionCode < a.versionCode && !sameVersionName(versionName, a.versionName)
+    fun behind(a: App): Boolean = !a.playStore && versionCode < a.versionCode && !sameVersionName(versionName, a.versionName)
 }
 
 internal fun sameVersionName(a: String?, b: String?): Boolean {

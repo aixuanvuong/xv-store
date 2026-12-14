@@ -14,7 +14,7 @@ class CatalogParseTest {
     private val sparse = apps[1]
 
     @Test fun parsesEveryApp() {
-        assertEquals(listOf("acme-player", "acme-launcher"), apps.map { it.id })
+        assertEquals(listOf("acme-player", "acme-launcher", "play-vn-vtv-vtvgotv"), apps.map { it.id })
     }
 
     @Test fun requiredFields() {
@@ -99,6 +99,19 @@ class CatalogParseTest {
         assertFalse(sparse.archived)
         assertEquals(emptyList<String>(), sparse.perms)
         assertEquals(AppArt(null, null, null, emptyList()), sparse.art)
+    }
+
+    @Test fun playStoreAppParsesWithoutApk() {
+        val play = apps[2]
+        assertTrue(play.playStore)
+        assertEquals("playstore/vn.vtv.vtvgotv", play.repo)
+        assertEquals("vn.vtv.vtvgotv", play.pkg)
+        assertEquals(23, play.minSdk)
+        assertTrue(play.apks.isEmpty())
+        assertTrue(play.releases.isEmpty())
+        assertFalse(play.streams)
+        assertFalse(Installed(5, "1.0", emptySet()).behind(play))
+        assertFalse(full.playStore)
     }
 
     @Test fun streamsFlagComesFromTheTextFields() {

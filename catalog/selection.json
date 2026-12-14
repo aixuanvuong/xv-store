@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15",
- "note": "XV Store curated catalog. Metadata copied unchanged from catalog/upstream.json.gz (Open Shelf catalog 2026-11-22) except room remapping noted per app. No IPTV/piracy/crack/VPN apps.",
+ "generated": "2026-12-15.2",
+ "note": "XV Store curated catalog. GitHub metadata copied unchanged from catalog/upstream.json.gz (Open Shelf catalog 2026-11-22) except room remapping noted per app. Play Store apps are hand-written entries (source=playstore) with verified TV package names; they install through Google Play. No IPTV/piracy/crack/VPN apps.",
  "apps": [
   {
    "repo": "yuliskov/SmartTube",
@@ -164,6 +164,8 @@
    "id": "gia-dinh",
    "title": "Gói Gia đình",
    "repos": [
+    "playstore/vn.vtv.vtvgotv",
+    "playstore/com.viettel.tv360.tv",
     "yuliskov/SmartTube",
     "localsend/localsend",
     "truefedex/tv-bro",
@@ -176,6 +178,8 @@
    "id": "phim",
    "title": "Gói Phim",
    "repos": [
+    "playstore/net.fptplay.ottbox",
+    "playstore/com.vieon.tv",
     "jellyfin/jellyfin-androidtv",
     "damontecres/Wholphin",
     "yuliskov/SmartTube",
@@ -217,6 +221,44 @@
     "nesbox/TIC-80",
     "flyinghead/flycast"
    ]
+  }
+ ],
+ "playstore_apps": [
+  {
+   "name": "VTV Go",
+   "package": "vn.vtv.vtvgotv",
+   "maker": "VTV Digital Center",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Xem kênh VTV và chương trình truyền hình trên TV",
+   "desc": "Ứng dụng truyền hình của VTV cho Android TV: xem các kênh VTV, xem lại chương trình và kho nội dung của Đài Truyền hình Việt Nam. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "TV360",
+   "package": "com.viettel.tv360.tv",
+   "maker": "VIETTEL TELECOM",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Truyền hình và giải trí của Viettel trên TV",
+   "desc": "Ứng dụng TV360 bản SmartTV của Viettel: xem kênh truyền hình, phim và chương trình giải trí trên Android TV. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "FPT Play",
+   "package": "net.fptplay.ottbox",
+   "maker": "FPT Telecom",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Phim, truyền hình và thể thao trên TV",
+   "desc": "Ứng dụng FPT Play cho Android TV: xem phim, kênh truyền hình và các chương trình thể thao. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "VieON",
+   "package": "com.vieon.tv",
+   "maker": "VIEON CORPORATION",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Phim và chương trình giải trí trên TV",
+   "desc": "Ứng dụng VieON cho Android TV: xem phim, chương trình truyền hình và nội dung giải trí. Cài qua Google Play, cần tài khoản Google trên box."
   }
  ]
 }

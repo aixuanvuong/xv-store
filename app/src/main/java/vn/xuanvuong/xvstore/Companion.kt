@@ -122,7 +122,7 @@ object Companion {
         }
         return JSONObject().put("id", a.id).put("code", a.code ?: JSONObject.NULL).put("name", a.name).put("note", a.note)
             .put("icon", a.art.icon ?: JSONObject.NULL).put("stars", a.stars).put("state", state)
-            .put("size", pickApk(a).size)
+            .put("size", if (a.playStore) 0 else pickApk(a).size)
     }
 
     private fun github(token: String?): JSONObject {
@@ -172,7 +172,10 @@ object Companion {
         val repo = p["repo"]?.let { Direct.repoOf(it) }
         if (code != null) {
             val app = Catalog.byCode(code) ?: return JSONObject().put("ok", false).put("error", "unknown code")
-            main.launch { asked.add(app.id); Installer.start(ctx, app) }
+            main.launch {
+                asked.add(app.id)
+                if (app.playStore) openPlayStore(ctx, app.pkg) else Installer.start(ctx, app)
+            }
             return JSONObject().put("ok", true).put("name", app.name)
         }
         if (repo != null) {

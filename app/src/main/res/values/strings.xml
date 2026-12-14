@@ -398,4 +398,13 @@
     <string name="pack_family_sub">A starter set for a new box. Press OK, then Install.</string>
     <string name="set_support">Support &amp; warranty</string>
     <string name="set_support_help">Need help with this box? Message XV Store on Zalo: 0906 802 199. Tell us the box model shown in Report a problem and what went wrong.</string>
+    <string name="play_install">Install from Google Play</string>
+    <string name="play_source">Google Play</string>
+    <string name="play_note">This app installs through Google Play, so this box needs a Google account signed in. Updates also come from Google Play.</string>
+    <string name="play_failed_title">Couldn’t open Google Play</string>
+    <string name="play_failed_body">XV Store couldn’t open Google Play or a web browser on this box. Check that Google Play is enabled and a Google account is signed in, then try again. If it still fails, message Zalo 0906 802 199 for help.</string>
+    <string name="fact_source">Source</string>
+    <string name="fact_android">Needs</string>
+    <string name="pack_play_note">Some apps in this pack install through Google Play: %1$s. They are not installed yet — open each one in Google Play below to finish the pack.</string>
+    <string name="pack_play_open">Google Play: %1$s</string>
 </resources>

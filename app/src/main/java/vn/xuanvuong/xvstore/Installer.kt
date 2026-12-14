@@ -144,7 +144,11 @@ object Installer {
             .onFailure { runCatching { ctx.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     }
 
-    fun start(ctx: Context, app: App) = Lock.guard { begin(ctx, app) }
+    fun start(ctx: Context, app: App) {
+        // Play Store apps have no APK here; callers open Google Play instead.
+        if (app.playStore) return
+        Lock.guard { begin(ctx, app) }
+    }
 
     fun startFile(ctx: Context, app: App, file: File) = Lock.guard {
         val appCtx = ctx.applicationContext

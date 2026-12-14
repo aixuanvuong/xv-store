@@ -4,7 +4,9 @@
 Reads catalog/selection.json (repo + room + packs) and catalog/upstream.json.gz
 (metadata snapshot), validates every pick, and writes docs/catalog.json plus
 the bundled app/src/main/assets/catalog.json. Metadata is copied unchanged
-except the room remapping recorded in selection.json.
+except the room remapping recorded in selection.json. Hand-written
+"playstore_apps" entries (source=playstore, verified TV package names) are
+appended as-is with empty apks/releases: they install through Google Play.
 
 Usage: python3 tools/build-catalog.py [--generated YYYY-MM-DD]
 Then sign with: python3 tools/sign-catalog.py
@@ -61,6 +63,44 @@ def main():
         app = copy.deepcopy(src)
         app["room"] = pick["room"]
         apps.append(app)
+
+    for pick in selection.get("playstore_apps", []):
+        pkg = pick.get("package", "")
+        if not re.fullmatch(r"[a-zA-Z][\w]*(\.[a-zA-Z][\w]*)+", pkg):
+            errors.append(f"playstore {pkg!r}: bad package name")
+            continue
+        if any(a.get("package") == pkg for a in apps):
+            errors.append(f"playstore {pkg}: package already in catalog")
+            continue
+        hay = " ".join(str(pick.get(k, "")) for k in ("name", "note", "desc", "maker"))
+        if STREAMS.search(hay):
+            errors.append(f"playstore {pkg}: matches IPTV/stream blocklist")
+        apps.append({
+            "id": "play-" + pkg.replace(".", "-"),
+            "source": "playstore",
+            "repo": f"playstore/{pkg}",
+            "name": pick["name"],
+            "package": pkg,
+            "versionCode": 0,
+            "versionName": None,
+            "minSdk": pick.get("minSdk"),
+            "room": pick["room"],
+            "note": pick["note"],
+            "desc": pick.get("desc", ""),
+            "maker": pick["maker"],
+            "stars": 0,
+            "licence": None,
+            "archived": False,
+            "topics": [],
+            "downloads": 0,
+            "perms": [],
+            "version": "",
+            "date": "",
+            "certSha256": None,
+            "art": {},
+            "apks": [],
+            "releases": [],
+        })
 
     chosen = {a["repo"] for a in apps}
     for pack in selection["packs"]:

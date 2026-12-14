@@ -387,4 +387,13 @@
     <string name="pack_family_sub">Bộ ứng dụng khởi đầu cho box mới. Bấm OK, rồi Cài đặt.</string>
     <string name="set_support">Hỗ trợ &amp; bảo hành</string>
     <string name="set_support_help">Cần giúp với box này? Nhắn Zalo cho XV Store: 0906 802 199. Cho chúng tôi biết mẫu box hiện ở mục Báo sự cố và điều đã xảy ra.</string>
+    <string name="play_install">Cài từ Google Play</string>
+    <string name="play_source">Google Play</string>
+    <string name="play_note">Ứng dụng này cài qua Google Play nên box cần đăng nhập tài khoản Google. Bản cập nhật cũng đến từ Google Play.</string>
+    <string name="play_failed_title">Không mở được Google Play</string>
+    <string name="play_failed_body">XV Store không mở được Google Play hay trình duyệt trên box này. Hãy kiểm tra Google Play còn bật và đã đăng nhập tài khoản Google, rồi thử lại. Nếu vẫn không được, nhắn Zalo 0906 802 199 để được hỗ trợ.</string>
+    <string name="fact_source">Nguồn</string>
+    <string name="fact_android">Cần</string>
+    <string name="pack_play_note">Một số ứng dụng trong gói này cài qua Google Play: %1$s. Chúng chưa được cài — hãy mở từng ứng dụng trong Google Play ở dưới để hoàn tất gói.</string>
+    <string name="pack_play_open">Google Play: %1$s</string>
 </resources>

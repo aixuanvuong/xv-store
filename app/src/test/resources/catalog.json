@@ -2,7 +2,14 @@
   "generated": "2026-11-01T00:00:00Z",
   "trendSince": "2026-10-25",
   "packs": [
-    {"id": "starter", "title": "Starter pack", "repos": ["acme/player", "acme/launcher"]}
+    {
+      "id": "starter",
+      "title": "Starter pack",
+      "repos": [
+        "acme/player",
+        "acme/launcher"
+      ]
+    }
   ],
   "apps": [
     {
@@ -23,15 +30,51 @@
       "version": "v1.4.2",
       "date": "2026-10-20",
       "certSha256": "aabbcc",
-      "art": {"banner": "https://example.com/banner.png", "feature": null, "icon": "https://example.com/icon.png", "shots": ["https://example.com/1.png", "https://example.com/2.png"]},
+      "art": {
+        "banner": "https://example.com/banner.png",
+        "feature": null,
+        "icon": "https://example.com/icon.png",
+        "shots": [
+          "https://example.com/1.png",
+          "https://example.com/2.png"
+        ]
+      },
       "apks": [
-        {"name": "player-arm64-v8a.apk", "abi": "arm64-v8a", "url": "https://example.com/a64.apk", "size": 1000, "sha256": "5f3a", "vt": {"bad": 2, "of": 64, "on": "2026-11-30"}},
-        {"name": "player-armeabi-v7a.apk", "abi": "armeabi-v7a", "url": "https://example.com/a32.apk", "size": 900, "sha256": "9c01"},
-        {"name": "player-x86_64.apk", "abi": "any", "url": "https://example.com/x64.apk", "size": 1100}
+        {
+          "name": "player-arm64-v8a.apk",
+          "abi": "arm64-v8a",
+          "url": "https://example.com/a64.apk",
+          "size": 1000,
+          "sha256": "5f3a",
+          "vt": {
+            "bad": 2,
+            "of": 64,
+            "on": "2026-11-30"
+          }
+        },
+        {
+          "name": "player-armeabi-v7a.apk",
+          "abi": "armeabi-v7a",
+          "url": "https://example.com/a32.apk",
+          "size": 900,
+          "sha256": "9c01"
+        },
+        {
+          "name": "player-x86_64.apk",
+          "abi": "any",
+          "url": "https://example.com/x64.apk",
+          "size": 1100
+        }
       ],
       "releases": [
-        {"tag": "v1.4.2", "date": "2026-10-20"},
-        {"tag": "v1.4.1", "date": "2026-09-30"}
+        {
+          "tag": "v1.4.2",
+          "date": "2026-10-20"
+        },
+        {
+          "tag": "v1.4.1",
+          "date": "2026-09-30"
+        }
       ],
       "forkOf": "someone/player",
       "parentStars": 5000,
@@ -39,7 +82,10 @@
       "basedOn": "someone/player",
       "pushed": "2026-10-21",
       "downloads": 777,
-      "perms": ["INTERNET", "READ_EXTERNAL_STORAGE"],
+      "perms": [
+        "INTERNET",
+        "READ_EXTERNAL_STORAGE"
+      ],
       "trend": 9,
       "code": 1234
     },
@@ -60,9 +106,42 @@
       "date": "2026-09-01",
       "certSha256": null,
       "apks": [
-        {"name": "launcher-universal.apk", "abi": "any", "url": "https://example.com/l.apk", "size": 500}
+        {
+          "name": "launcher-universal.apk",
+          "abi": "any",
+          "url": "https://example.com/l.apk",
+          "size": 500
+        }
       ],
-      "releases": [{"tag": "0.7", "date": "2026-09-01"}]
+      "releases": [
+        {
+          "tag": "0.7",
+          "date": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "play-vn-vtv-vtvgotv",
+      "source": "playstore",
+      "repo": "playstore/vn.vtv.vtvgotv",
+      "name": "VTV Go",
+      "package": "vn.vtv.vtvgotv",
+      "versionCode": 0,
+      "versionName": null,
+      "minSdk": 23,
+      "room": "Video",
+      "note": "Xem kênh VTV trên TV",
+      "desc": "Ứng dụng truyền hình của VTV",
+      "maker": "VTV Digital Center",
+      "stars": 0,
+      "licence": null,
+      "archived": false,
+      "version": "",
+      "date": "",
+      "certSha256": null,
+      "art": {},
+      "apks": [],
+      "releases": []
     }
   ]
 }

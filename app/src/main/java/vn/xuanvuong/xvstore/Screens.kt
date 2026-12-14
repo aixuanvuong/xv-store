@@ -483,6 +483,8 @@ private fun Discover(section: HomeSection, openApp: (String) -> Unit, handoff: F
     var pack by remember { mutableStateOf<Pack?>(null) }
     val packs = Catalog.packs
     val preferred = listOf(
+        "playstore/vn.vtv.vtvgotv", "playstore/com.viettel.tv360.tv",
+        "playstore/net.fptplay.ottbox", "playstore/com.vieon.tv",
         "yuliskov/SmartTube", "localsend/localsend", "jellyfin/jellyfin-androidtv", "TeamNewPipe/NewPipe",
         "anilbeesetti/nextplayer", "truefedex/tv-bro", "nova-video-player/aos-AVP", "mpv-android/mpv-android",
         "zhanghai/MaterialFiles", "theothernt/AerialViews", "moonlight-stream/moonlight-android", "ImranR98/Obtainium",
@@ -501,7 +503,7 @@ private fun Discover(section: HomeSection, openApp: (String) -> Unit, handoff: F
             (picks + rest).take(48)
         } else {
             Catalog.visible.filter { it.room in rooms }
-                .sortedWith(compareByDescending<App> { it.runsHere }.thenByDescending { it.stars })
+                .sortedWith(compareByDescending<App> { it.playStore }.thenByDescending { it.runsHere }.thenByDescending { it.stars })
                 .take(72)
         }
     }
@@ -590,7 +592,8 @@ private fun BigAppCard(app: App, requester: FocusRequester?, onFocus: () -> Unit
                     !app.runsHere -> T(str(R.string.unsupported_short), 13.sp, color = C.Stone, maxLines = 1)
                     else -> T(str(R.string.status_not_installed), 13.sp, color = C.Stone, maxLines = 1)
                 }
-                T("  ★ ${Fmt.stars(app.stars)}", 12.5.sp, color = C.Stone2, maxLines = 1)
+                if (app.playStore) T("  · " + str(R.string.play_source), 12.5.sp, color = C.Stone2, maxLines = 1)
+                else T("  ★ ${Fmt.stars(app.stars)}", 12.5.sp, color = C.Stone2, maxLines = 1)
             }
         }
     }
@@ -676,7 +679,10 @@ fun AppListDialog(title: String, body: String, apps: List<App>, openApp: (String
     val tick = Device.tick
     val first = remember { FocusRequester() }
     val missing = remember(apps, tick) { apps.filter { Device.installedAs(ctx, it) == null && it.runsHere } }
-    val size = missing.sumOf { pickApk(it).size }
+    val missingGithub = missing.filter { !it.playStore }
+    val missingPlay = missing.filter { it.playStore }
+    val size = missingGithub.sumOf { pickApk(it).size }
+    var playFailed by remember { mutableStateOf(false) }
     val rows = remember(apps.size) { List(apps.size) { FocusRequester() } }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
@@ -685,6 +691,9 @@ fun AppListDialog(title: String, body: String, apps: List<App>, openApp: (String
         ) {
             T(title, 22.sp, weight = FontWeight.SemiBold, tight = true)
             T(body, 14.sp, Modifier.padding(top = 6.dp), color = C.Ink2)
+            if (missingPlay.isNotEmpty()) {
+                T(str(R.string.pack_play_note, missingPlay.joinToString(", ") { it.name }), 13.5.sp, Modifier.padding(top = 8.dp), color = C.accent)
+            }
             Column(Modifier.padding(top = 6.dp).weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 apps.forEachIndexed { i, a ->
                     val installed = remember(a.id, tick) { Device.installedAs(ctx, a) != null }
@@ -704,6 +713,7 @@ fun AppListDialog(title: String, body: String, apps: List<App>, openApp: (String
                                 job is Job.Held -> str(R.string.pack_held)
                                 installed -> str(R.string.status_installed)
                                 !a.runsHere -> str(R.string.unsupported_short)
+                                a.playStore -> str(R.string.play_source)
                                 else -> Fmt.mb(pickApk(a).size)
                             }
                             T("  $label", 12.5.sp, color = C.Stone, maxLines = 1)
@@ -712,15 +722,23 @@ fun AppListDialog(title: String, body: String, apps: List<App>, openApp: (String
                     }
                 }
             }
-            val install = bulk && missing.isNotEmpty()
+            val install = bulk && missingGithub.isNotEmpty()
+            if (bulk && missingPlay.isNotEmpty()) {
+                FlowRow(Modifier.padding(top = 14.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    missingPlay.forEach { a ->
+                        Pill(str(R.string.pack_play_open, a.name), { openPlayStore(ctx, a.pkg) { playFailed = true } }, icon = Icons.Download)
+                    }
+                }
+            }
             Row(Modifier.padding(top = 18.dp).fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Pill(str(R.string.action_close), onClose, requester = if (install) null else first)
                 if (install) {
                     Spacer(Modifier.width(10.dp))
-                    Pill(str(R.string.pack_install, missing.size, Fmt.mb(size)), { missing.forEach { Installer.start(ctx, it) } },
+                    Pill(str(R.string.pack_install, missingGithub.size, Fmt.mb(size)), { missingGithub.forEach { Installer.start(ctx, it) } },
                         solid = true, icon = Icons.Download, requester = first)
                 }
             }
+            if (playFailed) InfoDialog(str(R.string.play_failed_title), str(R.string.play_failed_body), 520.dp) { playFailed = false }
             LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
         }
     }
@@ -801,10 +819,8 @@ private fun NameCard(app: App) {
         val type = (maxWidth.value * 0.062f).coerceIn(13f, 30f).sp
         val icon = (maxWidth * 0.14f).coerceIn(30.dp, 68.dp)
         Column(Modifier.padding(horizontal = if (big) 36.dp else 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (app.art.icon != null) {
-                AppIcon(app, icon)
-                Spacer(Modifier.height(if (big) 16.dp else 8.dp))
-            }
+            AppIcon(app, icon)
+            Spacer(Modifier.height(if (big) 16.dp else 8.dp))
             T(app.name, type, weight = FontWeight.SemiBold, tight = true, maxLines = 2)
             if (big) T(str(R.string.by_maker, app.maker), 13.5.sp, Modifier.padding(top = 6.dp), color = C.Stone, maxLines = 1)
         }
@@ -816,10 +832,14 @@ fun AppIcon(app: App, size: Dp, modifier: Modifier = Modifier) {
     val url = app.art.icon
     var bmp by remember(url) { mutableStateOf(url?.let { Images.cached(it, 192) }) }
     LaunchedEffect(url) { if (bmp == null && url != null) bmp = Images.load(url, 192) }
-    Box(modifier.size(size).clip(RoundedCornerShape(size * 0.22f)).background(C.WallDeep), contentAlignment = Alignment.Center) {
+    val palette = listOf(0xFF1E7A4F, 0xFF2456A6, 0xFFD96C1E, 0xFF7A4FA3, 0xFF2E8B8B, 0xFFC0392B)
+    val ground = palette[(app.pkg.hashCode() and Int.MAX_VALUE) % palette.size]
+    val initials = app.name.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        .take(2).joinToString("") { it.take(1).uppercase() }.ifEmpty { "?" }
+    Box(modifier.size(size).clip(RoundedCornerShape(size * 0.22f)).background(if (bmp != null) C.WallDeep else Color(ground)), contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) Image(b, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else T(app.name.take(1).uppercase(), (size.value * 0.45f).sp, color = C.Stone, weight = FontWeight.SemiBold)
+        else T(initials, (size.value * if (initials.length > 1) 0.34f else 0.45f).sp, color = Color.White, weight = FontWeight.Bold)
     }
 }
 
@@ -999,7 +1019,7 @@ private fun RoomPage(
         items(apps, key = { it.id }) { a ->
             val s = status(ctx, a)
             Tile(
-                a, s.ifEmpty { when (sort) { 1 -> Fmt.shortDate(a.date); 2 -> Fmt.downloads(a.downloads); else -> "★ ${Fmt.stars(a.stars)}" } }, s.isNotEmpty(),
+                a, s.ifEmpty { if (a.playStore) str(R.string.play_source) else when (sort) { 1 -> Fmt.shortDate(a.date); 2 -> Fmt.downloads(a.downloads); else -> "★ ${Fmt.stars(a.stars)}" } }, s.isNotEmpty(),
                 onFocus = { onFocusApp(a.id) },
                 requester = if (a.id == target) handoff.target else null,
             ) { openApp(a.id) }
@@ -1016,9 +1036,10 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
     var readme by remember(app.id) { mutableStateOf(emptyList<String>()) }
     var notes by remember(app.id) { mutableStateOf<String?>(null) }
     LaunchedEffect(app.id) {
-        notes = GitHub.release(app.repo, app.version)?.notes?.takeIf { it.isNotBlank() }
+        if (!app.playStore) notes = GitHub.release(app.repo, app.version)?.notes?.takeIf { it.isNotBlank() }
     }
     LaunchedEffect(app.id) {
+        if (app.playStore) return@LaunchedEffect
         readme = coroutineScope {
             GitHub.screenshots(app.repo).map { url -> async { url.takeIf { Images.load(url, 480)?.let { it.width >= 480 && it.height >= 270 } == true } } }
                 .awaitAll().filterNotNull()
@@ -1026,7 +1047,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
     }
     val gallery = remember(app.id, readme) { (app.art.gallery + readme).distinct() }
     var shot by remember(app.id) { mutableStateOf(app.art.gallery.firstOrNull()) }
-    val apk = pickApk(app)
+    val apk = if (app.playStore) null else pickApk(app)
     val browser = remember { hasBrowser(ctx) }
     val releases = remember(app.id) { app.releases.sortedByDescending { it.tag == app.version } }
     var older by remember(app.id) { mutableStateOf<Release?>(null) }
@@ -1098,6 +1119,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                 }
             }
             T(app.note, 15.5.sp, Modifier.padding(top = 12.dp), color = C.Ink2, maxLines = 2)
+            if (app.playStore && app.desc.isNotBlank()) T(app.desc, 13.5.sp, Modifier.padding(top = 6.dp), color = C.Stone, maxLines = 4)
             val stale = remember(app.id) { runCatching { java.time.LocalDate.parse(app.date).isBefore(java.time.LocalDate.now().minusYears(1)) }.getOrDefault(false) }
             if (app.id.startsWith("direct-")) T(str(R.string.direct_warning), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
             else if (app.archived) T(str(R.string.archived_note), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
@@ -1115,6 +1137,13 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
             if (fork != null) ForkLine(fork) { openApp(fork.id) }
             Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(1.dp).background(C.Hair))
             Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                if (app.playStore) {
+                    Row {
+                        Prov(Icons.Box, str(R.string.fact_source), str(R.string.play_source), Modifier.weight(1f))
+                        Prov(Icons.Chip, str(R.string.fact_android), app.minSdk?.let { androidName(it) + "+" } ?: "Android TV", Modifier.weight(1f))
+                    }
+                    T(str(R.string.play_note), 12.5.sp, color = C.Stone, maxLines = 3)
+                } else if (apk != null) {
                 Row {
                     Prov(Icons.Calendar, str(R.string.prov_released), "${L.wrap(app.version)}, ${L.wrap(Fmt.date(app.date))}", Modifier.weight(1f))
                     Prov(Icons.Star, str(R.string.fact_stars), Fmt.count(app.stars), Modifier.weight(1f))
@@ -1142,6 +1171,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                         if (s.flagged > 0) str(R.string.vt_flagged, s.flagged, s.engines) else str(R.string.vt_clean, s.engines),
                     )
                 }
+                }
             }
             FlowRow(
                 Modifier.padding(top = 14.dp).offset(x = (-4).dp),
@@ -1155,10 +1185,10 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                     { if (ignoring) { Prefs.acceptKey(app.pkg, acceptable!!); Installer.jobs.remove(app.id) } else Prefs.forgetKey(app.pkg); Device.tick++ },
                     icon = if (ignoring) Icons.Shield else Icons.ShieldAlert,
                 )
-                if (browser) Pill("GitHub", { openRepo(ctx, app.repo) }, icon = Icons.Link)
+                if (browser && !app.playStore) Pill("GitHub", { openRepo(ctx, app.repo) }, icon = Icons.Link)
                 if (notes != null) Pill(str(R.string.whats_new_short), { showNotes = true })
                 if (permissions.isNotEmpty()) Pill(str(R.string.permissions_action), { showPermissions = true })
-                if (apk.report != null) Pill(str(R.string.prov_virustotal), { showScan = true }, icon = Icons.Shield)
+                if (apk?.report != null) Pill(str(R.string.prov_virustotal), { showScan = true }, icon = Icons.Shield)
             }
         }
     }
@@ -1166,7 +1196,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
     notes?.takeIf { showNotes }?.let { InfoDialog(str(R.string.whats_new, app.version), it) { showNotes = false } }
     if (showPermissions) PermissionsDialog(knownPermissions, permissions.size - knownPermissions.size) { showPermissions = false }
     if (showHelp) HelpDialog { showHelp = false }
-    if (showScan) ScanDialog(apk) { showScan = false }
+    if (showScan) apk?.let { ScanDialog(it) { showScan = false } }
 }
 
 @Composable
@@ -1340,11 +1370,14 @@ private fun StorageLine(app: App, installed: Installed?) {
     val ctx = LocalContext.current
     val free = remember { Device.freeBytes(ctx) }
     val total = remember { Device.totalBytes(ctx) }
-    val need = pickApk(app).size
     Column(Modifier.padding(top = 8.dp)) {
-        if (installed != null) {
+        if (app.playStore) {
+            if (installed != null) T(str(R.string.installed_version, installed.versionName ?: "?"), 11.5.sp, color = C.Stone, maxLines = 1)
+            else T(str(R.string.play_note), 11.5.sp, color = C.Stone, maxLines = 2)
+        } else if (installed != null) {
             T(str(R.string.installed_version, installed.versionName ?: "?"), 11.5.sp, color = C.Stone, maxLines = 1)
         } else {
+            val need = pickApk(app).size
             T(str(R.string.needs_space, Fmt.mb(need), Fmt.size(free)), 11.5.sp, color = C.Stone, maxLines = 1)
             Row(Modifier.padding(top = 5.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(C.WallDeep)) {
                 val used = if (total > 0) (total - free).toFloat() / total else 0f
@@ -1530,8 +1563,8 @@ private fun search(q: String, streams: Boolean): List<Pair<App, Boolean>> {
         val byName = a.name.lowercase().contains(q)
         val all = words.all { w -> hay.contains(w) || (w.endsWith("s") && hay.contains(w.dropLast(1))) }
         when {
-            byName && (a.stars >= Prefs.minStars || a.name.lowercase() == q) -> a to true
-            all && a.stars >= Prefs.minStars -> a to false
+            byName && (a.playStore || a.stars >= Prefs.minStars || a.name.lowercase() == q) -> a to true
+            all && (a.playStore || a.stars >= Prefs.minStars) -> a to false
             else -> null
         }
     }.let { found -> rankResults(found) { fits(it) } }
