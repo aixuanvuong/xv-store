@@ -3,8 +3,10 @@
 XV Store is a fork of [Open Shelf](https://github.com/wingedpanther/openshelf) by wingedpanther,
 licensed under GPL-3.0 (see LICENSE). It is rebranded for Anh Vương's Android Box customers:
 Vietnamese UI, large-tile home layout, and support contact in the header and Settings.
-Since 0.2.0 XV Store ships its own curated catalog (43 apps since 0.3.0, including
-VTV Go, TV360, FPT Play and VieON installing through Google Play; no IPTV/piracy/VPN apps),
+Since 0.2.0 XV Store ships its own curated catalog (54 apps since 0.4.0: 39 open-source
+GitHub apps plus 15 official Google Play apps — VTV Go, TV360, FPT Play, VieON, Netflix,
+Max, MyTV, SCTV Online, VTVprime, Kiki voice assistant, Imou Life TV, EZVIZ TV, Coc Coc TV,
+Projectivy Launcher and Downloader; no IPTV/piracy/VPN apps),
 built from catalog/selection.json by tools/build-catalog.py, signed by
 tools/sign-catalog.py, and served with signature checks from
 https://aixuanvuong.github.io/xv-store/ (docs/ on GitHub Pages).

@@ -134,7 +134,7 @@ import androidx.compose.ui.window.DialogProperties
 
 enum class Tab(val label: Int) { Discover(R.string.tab_discover), Categories(R.string.tab_categories), Search(R.string.tab_search), Mine(R.string.tab_mine), Settings(R.string.tab_settings) }
 
-enum class HomeSection { Home, Packs, Tv, Film, Music, Utils }
+enum class HomeSection { Home, Packs, Tv, Film, Music, Camera, Utils }
 
 private data class PillDest(val id: String, val label: Int, val tab: Tab, val section: HomeSection = HomeSection.Home)
 
@@ -144,6 +144,7 @@ private val pillDests = listOf(
     PillDest("tv", R.string.nav_tv, Tab.Discover, HomeSection.Tv),
     PillDest("film", R.string.nav_film, Tab.Discover, HomeSection.Film),
     PillDest("music", R.string.nav_music, Tab.Discover, HomeSection.Music),
+    PillDest("camera", R.string.nav_camera, Tab.Discover, HomeSection.Camera),
     PillDest("utils", R.string.nav_utils, Tab.Discover, HomeSection.Utils),
     PillDest("search", R.string.tab_search, Tab.Search),
     PillDest("categories", R.string.tab_categories, Tab.Categories),
@@ -485,6 +486,7 @@ private fun Discover(section: HomeSection, openApp: (String) -> Unit, handoff: F
     val preferred = listOf(
         "playstore/vn.vtv.vtvgotv", "playstore/com.viettel.tv360.tv",
         "playstore/net.fptplay.ottbox", "playstore/com.vieon.tv",
+        "playstore/com.netflix.ninja", "playstore/com.coccoc.trinhduyet_tv", "playstore/ai.zalo.kiki.tv",
         "yuliskov/SmartTube", "localsend/localsend", "jellyfin/jellyfin-androidtv", "TeamNewPipe/NewPipe",
         "anilbeesetti/nextplayer", "truefedex/tv-bro", "nova-video-player/aos-AVP", "mpv-android/mpv-android",
         "zhanghai/MaterialFiles", "theothernt/AerialViews", "moonlight-stream/moonlight-android", "ImranR98/Obtainium",
@@ -493,7 +495,8 @@ private fun Discover(section: HomeSection, openApp: (String) -> Unit, handoff: F
         HomeSection.Tv -> setOf("Streaming", "Video")
         HomeSection.Film -> setOf("Video", "Video players", "Streaming")
         HomeSection.Music -> setOf("Music")
-        HomeSection.Utils -> setOf("Tools", "Files & downloads", "Browsers", "App stores")
+        HomeSection.Camera -> setOf("Camera", "Smart home")
+        HomeSection.Utils -> setOf("Tools", "Files & downloads", "Browsers", "App stores", "Voice", "Launchers")
         else -> emptySet()
     }
     val apps = remember(section, Prefs.hideStreams, Catalog.apps) {
@@ -518,6 +521,7 @@ private fun Discover(section: HomeSection, openApp: (String) -> Unit, handoff: F
         HomeSection.Tv -> str(R.string.nav_tv)
         HomeSection.Film -> str(R.string.nav_film)
         HomeSection.Music -> str(R.string.nav_music)
+        HomeSection.Camera -> str(R.string.nav_camera)
         HomeSection.Utils -> str(R.string.nav_utils)
     }
     val sub = when (section) {

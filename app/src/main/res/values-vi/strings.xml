@@ -378,6 +378,9 @@
     <string name="nav_film">Phim &amp; Video</string>
     <string name="nav_music">Âm nhạc</string>
     <string name="nav_utils">Tiện ích</string>
+    <string name="nav_camera">Camera</string>
+    <string name="room_camera">Camera</string>
+    <string name="room_voice">Giọng nói</string>
     <string name="install_one_tap">Cài 1 chạm</string>
     <string name="status_not_installed">Chưa cài</string>
     <string name="home_recommended">Ứng dụng đề xuất</string>

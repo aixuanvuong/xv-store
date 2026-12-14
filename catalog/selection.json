@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15.2",
+ "generated": "2026-12-15.3",
  "note": "XV Store curated catalog. GitHub metadata copied unchanged from catalog/upstream.json.gz (Open Shelf catalog 2026-11-22) except room remapping noted per app. Play Store apps are hand-written entries (source=playstore) with verified TV package names; they install through Google Play. No IPTV/piracy/crack/VPN apps.",
  "apps": [
   {
@@ -221,6 +221,15 @@
     "nesbox/TIC-80",
     "flyinghead/flycast"
    ]
+  },
+  {
+   "id": "camera",
+   "title": "Gói Camera",
+   "repos": [
+    "playstore/com.imou.tv",
+    "playstore/com.ezviz.tv",
+    "home-assistant/android"
+   ]
   }
  ],
  "playstore_apps": [
@@ -259,6 +268,105 @@
    "minSdk": 23,
    "note": "Phim và chương trình giải trí trên TV",
    "desc": "Ứng dụng VieON cho Android TV: xem phim, chương trình truyền hình và nội dung giải trí. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "Netflix",
+   "package": "com.netflix.ninja",
+   "maker": "Netflix, Inc.",
+   "room": "Video",
+   "minSdk": 24,
+   "note": "Phim và chương trình Netflix trên TV",
+   "desc": "Ứng dụng Netflix chính chủ cho Android TV: xem phim và chương trình truyền hình theo gói đăng ký Netflix của bạn. Cài qua Google Play, cần tài khoản Google trên box và tài khoản Netflix."
+  },
+  {
+   "name": "Max",
+   "package": "com.wbd.stream",
+   "maker": "WarnerMedia Global Digital Services, LLC",
+   "room": "Video",
+   "minSdk": 26,
+   "note": "Phim và chương trình HBO Max trên TV",
+   "desc": "Ứng dụng Max (HBO Max) chính chủ: xem phim và chương trình của HBO/Warner Bros. theo gói đăng ký của bạn, nếu dịch vụ khả dụng tại khu vực. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "MyTV",
+   "package": "vn.mytvnet.b2cott",
+   "maker": "VNPT MEDIA CORPORATION",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Truyền hình MyTV của VNPT trên Smart TV",
+   "desc": "Ứng dụng MyTV bản Smart TV của VNPT: xem kênh truyền hình và nội dung giải trí trên Android TV. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "SCTV Online",
+   "package": "io.vimai.sctvonline.androidtv",
+   "maker": "SAIGONTOURIST CABLE TV COMPANY LIMITED",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Truyền hình cáp SCTV trên Android TV",
+   "desc": "Ứng dụng SCTV Online bản Android TV: xem các kênh truyền hình cáp SCTV và chương trình giải trí. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "VTVprime",
+   "package": "vn.vtvcab.vtvprime.atv",
+   "maker": "VIETNAM TELEVISION CABLE JOINT STOCK COMPANY",
+   "room": "Video",
+   "minSdk": 23,
+   "note": "Truyền hình VTVcab trên TV",
+   "desc": "Ứng dụng VTVprime dành cho TV của VTVcab: xem kênh truyền hình và kho phim, chương trình giải trí. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "Kiki",
+   "package": "ai.zalo.kiki.tv",
+   "maker": "VNG ONLINE COMPANY LIMITED",
+   "room": "Voice",
+   "minSdk": 23,
+   "note": "Trợ lý giọng nói tiếng Việt cho TV",
+   "desc": "Kiki là trợ lý giọng nói tiếng Việt cho Android TV/TV box: ra lệnh bằng giọng nói để mở ứng dụng, tìm nội dung và điều khiển TV. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "Imou Life TV",
+   "package": "com.imou.tv",
+   "maker": "Huacheng Network (HK) Technology Limited",
+   "room": "Camera",
+   "minSdk": 23,
+   "note": "Xem camera Imou trên TV",
+   "desc": "Ứng dụng Imou Life TV chính chủ: xem trực tiếp camera Imou trên màn hình TV, điều khiển xoay camera (PTZ) và xem nhiều camera cùng lúc. Cài qua Google Play, cần tài khoản Google trên box và tài khoản Imou."
+  },
+  {
+   "name": "EZVIZ TV",
+   "package": "com.ezviz.tv",
+   "maker": "EZVIZ Inc.",
+   "room": "Camera",
+   "minSdk": 23,
+   "note": "Xem camera EZVIZ trên TV",
+   "desc": "Ứng dụng EZVIZ TV chính chủ: xem trực tiếp camera và đầu ghi EZVIZ trên màn hình TV bằng điều khiển. Cài qua Google Play, cần tài khoản Google trên box và tài khoản EZVIZ."
+  },
+  {
+   "name": "Cốc Cốc TV",
+   "package": "com.coccoc.trinhduyet_tv",
+   "maker": "Cốc Cốc",
+   "room": "Browsers",
+   "minSdk": 24,
+   "note": "Trình duyệt web Việt cho TV, có chặn quảng cáo",
+   "desc": "Trình duyệt Cốc Cốc TV cho Android TV: lướt web trên màn hình lớn, chặn quảng cáo, tìm kiếm giọng nói và nhận link từ điện thoại. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "Projectivy Launcher",
+   "package": "com.spocky.projengmenu",
+   "maker": "Spocky",
+   "room": "Launchers",
+   "minSdk": 23,
+   "note": "Màn hình chính TV gọn, không quảng cáo",
+   "desc": "Projectivy Launcher thay màn hình chính Android TV bằng giao diện gọn, tùy biến được, không quảng cáo. Bản miễn phí đủ dùng, một số tính năng nâng cao cần mua Premium. Cài qua Google Play, cần tài khoản Google trên box."
+  },
+  {
+   "name": "Downloader",
+   "package": "com.esaba.downloader",
+   "maker": "AFTVnews.com",
+   "room": "Tools",
+   "minSdk": 23,
+   "note": "Tải file từ internet bằng điều khiển TV",
+   "desc": "Downloader by AFTVnews: nhập địa chỉ hoặc mã ngắn để tải file từ internet xuống TV bằng điều khiển. Chỉ tải file từ nguồn bạn tin tưởng. Cài qua Google Play, cần tài khoản Google trên box."
   }
  ]
 }

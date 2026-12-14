@@ -389,6 +389,9 @@
     <string name="nav_film">Film &amp; Video</string>
     <string name="nav_music">Music</string>
     <string name="nav_utils">Utilities</string>
+    <string name="nav_camera">Camera</string>
+    <string name="room_camera">Camera</string>
+    <string name="room_voice">Voice assistant</string>
     <string name="install_one_tap">Install in one tap</string>
     <string name="status_not_installed">Not installed</string>
     <string name="home_recommended">Recommended apps</string>

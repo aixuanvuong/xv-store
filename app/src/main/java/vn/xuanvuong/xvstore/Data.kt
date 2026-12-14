@@ -582,6 +582,7 @@ private val roomNames = mapOf(
     "Photos" to R.string.room_photos, "Reading" to R.string.room_reading, "Learning" to R.string.room_learning,
     "Chat & social" to R.string.room_chat, "AI" to R.string.room_ai, "Browsers" to R.string.room_browsers,
     "Files & downloads" to R.string.room_files, "Tools" to R.string.room_tools, "Other" to R.string.room_other,
+    "Camera" to R.string.room_camera, "Voice" to R.string.room_voice,
 )
 
 fun roomName(room: String) = roomNames[room]?.let { str(it) } ?: room
