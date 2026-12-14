@@ -246,8 +246,11 @@
     <string name="older_title">%1$s yüklensin mi?</string>
     <string name="older_checking">Bu sürüm GitHub\'da aranıyor…</string>
     <string name="older_install_body">Open Shelf %1$s sürümünü projenin GitHub sürümlerinden indirir ve yükler. Her güncellemede olduğu gibi önce imzalama anahtarını doğrular.</string>
-    <string name="older_uninstall_body">%1$s %2$s zaten yüklü. %3$s sürümüne dönmek için önce mevcut uygulamayı kaldırmalısınız; bu işlem verilerini ve ayarlarını siler. Ardından %3$s sürümünü tekrar seçin.</string>
-    <string name="older_uninstall">Önce kaldır</string>
+    <string name="back_action">%1$s sürümüne dön</string>
+    <string name="back_title">%1$s sürümüne dönülsün mü?</string>
+    <string name="back_body">Android yalnızca önce %1$s %2$s uygulamasını kaldırarak geri dönebilir; bu işlem verilerini ve ayarlarını siler. Open Shelf önce %3$s sürümünü indirir, ardından %2$s sürümünü kaldırır ve %3$s sürümünü yükler.</string>
+    <string name="back_go">Kaldır ve geri dön</string>
+    <string name="back_cancelled">Open Shelf daha yeni sürümü kaldırdı, ancak yükleme iptal edildi. Uygulamayı geri getirmek için Yükle\'ye basın.</string>
     <string name="older_no_apk">Bu sürümde Open Shelf\'in yükleyebileceği bir APK bulunmuyor.</string>
     <string name="older_failed">GitHub\'a ulaşılamadı. Bir dakika sonra tekrar deneyin.</string>
     <string name="action_cancel">İptal</string>

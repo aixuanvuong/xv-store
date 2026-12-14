@@ -1038,6 +1038,8 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 val ignoring = acceptable != null && !Installer.busy(app.id)
+                val back = goBackTo(Prefs.prevOf(app.pkg), installed?.versionName)
+                if (back != null) Pill(str(R.string.back_action, back), { older = Release(back, app.releases.firstOrNull { it.tag == back }?.date.orEmpty()) })
                 if (ignoring || Prefs.acceptedKeys[app.pkg] != null) Pill(
                     str(if (ignoring) R.string.key_ignore else R.string.key_check_on),
                     { if (ignoring) { Prefs.acceptKey(app.pkg, acceptable!!); Installer.jobs.remove(app.id) } else Prefs.forgetKey(app.pkg); Device.tick++ },
@@ -1167,19 +1169,19 @@ private fun OlderDialog(app: App, release: Release, installed: Installed?, onClo
         failed = info == null
     }
     val name = release.tag.removePrefix("v")
-    val backwards = installed != null && (installed.versionName == null || !SelfUpdate.newer(name, installed.versionName.removePrefix("v")))
+    val backwards = installed != null && isDowngrade(installed.versionName, release.tag)
     val target = info?.takeIf { it.apks.isNotEmpty() }?.let { app.copy(version = release.tag, versionName = name, date = release.date, apks = it.apks) }
     Dialog(onDismissRequest = onClose) {
         Column(
             Modifier.width(460.dp).shadow(16.dp, RoundedCornerShape(18.dp))
                 .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
         ) {
-            T(str(R.string.older_title, release.tag), 22.sp, weight = FontWeight.SemiBold, tight = true)
+            T(str(if (backwards) R.string.back_title else R.string.older_title, release.tag), 22.sp, weight = FontWeight.SemiBold, tight = true)
             val body = when {
-                backwards -> str(R.string.older_uninstall_body, app.name, installed?.versionName ?: "?", release.tag)
                 failed -> str(R.string.older_failed)
                 info == null -> str(R.string.older_checking)
                 target == null -> str(R.string.older_no_apk)
+                backwards -> str(R.string.back_body, app.name, installed?.versionName ?: "?", release.tag)
                 else -> str(R.string.older_install_body, release.tag)
             }
             T(body, 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
@@ -1187,13 +1189,11 @@ private fun OlderDialog(app: App, release: Release, installed: Installed?, onClo
                 Modifier.padding(top = 22.dp).fillMaxWidth(),
                 horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically,
             ) {
-                Pill(str(R.string.action_cancel), onClose, requester = if (backwards || target == null) goRequester else null)
-                if (backwards) {
+                Pill(str(R.string.action_cancel), onClose, requester = if (target == null || backwards) goRequester else null)
+                if (target != null) {
                     Spacer(Modifier.width(10.dp))
-                    Pill(str(R.string.older_uninstall), { uninstall(ctx, app.pkg); onClose() }, icon = Icons.Trash)
-                } else if (target != null) {
-                    Spacer(Modifier.width(10.dp))
-                    Pill(str(R.string.action_install_size, Fmt.mb(pickApk(target).size)), { Installer.start(ctx, target); onClose() },
+                    if (backwards) Pill(str(R.string.back_go), { Installer.goBack(ctx, target); onClose() }, solid = true, icon = Icons.Trash)
+                    else Pill(str(R.string.action_install_size, Fmt.mb(pickApk(target).size)), { Installer.start(ctx, target); onClose() },
                         solid = true, icon = Icons.Download, requester = goRequester)
                 }
             }

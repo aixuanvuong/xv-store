@@ -248,8 +248,11 @@
     <string name="older_title">Install %1$s?</string>
     <string name="older_checking">Looking up this release on GitHub…</string>
     <string name="older_install_body">Open Shelf downloads %1$s from the project’s GitHub releases and installs it. It checks the signing key first, like any update.</string>
-    <string name="older_uninstall_body">%1$s %2$s is installed. To go back to %3$s, uninstall it first, which deletes its data and settings. Then pick %3$s again.</string>
-    <string name="older_uninstall">Uninstall first</string>
+    <string name="back_action">Go back to %1$s</string>
+    <string name="back_title">Go back to %1$s?</string>
+    <string name="back_body">Android can only go back by uninstalling %1$s %2$s first, which deletes its data and settings. Open Shelf downloads %3$s first, then uninstalls %2$s and installs %3$s.</string>
+    <string name="back_go">Uninstall and go back</string>
+    <string name="back_cancelled">Open Shelf uninstalled the newer version, but the install was cancelled. Press Install to put the app back.</string>
     <string name="older_no_apk">This release has no APK that Open Shelf can install.</string>
     <string name="older_failed">Couldn’t reach GitHub. Try again in a minute.</string>
     <string name="action_cancel">Cancel</string>

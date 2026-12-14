@@ -260,8 +260,11 @@
     <string name="older_title">Установить %1$s?</string>
     <string name="older_checking">Ищем этот релиз на GitHub…</string>
     <string name="older_install_body">Open Shelf загрузит %1$s из релизов проекта на GitHub и установит его. Как и при обычном обновлении, сначала проверяется ключ подписи.</string>
-    <string name="older_uninstall_body">Установлен %1$s %2$s. Чтобы вернуться к %3$s, сначала удалите его — это сотрёт данные и настройки. Затем снова выберите %3$s.</string>
-    <string name="older_uninstall">Сначала удалить</string>
+    <string name="back_action">Вернуться к %1$s</string>
+    <string name="back_title">Вернуться к %1$s?</string>
+    <string name="back_body">Android может вернуться к прежней версии, только удалив сначала %1$s %2$s — при этом удаляются данные и настройки. Open Shelf сначала скачивает %3$s, затем удаляет %2$s и устанавливает %3$s.</string>
+    <string name="back_go">Удалить и вернуться</string>
+    <string name="back_cancelled">Open Shelf удалил более новую версию, но установка была отменена. Нажмите «Установить», чтобы вернуть приложение.</string>
     <string name="older_no_apk">В этом релизе нет APK, который Open Shelf может установить.</string>
     <string name="older_failed">Не удалось связаться с GitHub. Повторите через минуту.</string>
     <string name="action_cancel">Отмена</string>

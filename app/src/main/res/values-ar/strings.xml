@@ -252,8 +252,11 @@
     <string name="older_title">تثبيت %1$s؟</string>
     <string name="older_checking">جارٍ البحث عن هذا الإصدار في GitHub…</string>
     <string name="older_install_body">يقوم Open Shelf بتنزيل %1$s من صفحة الإصدارات في GitHub وتثبيته، بعد التحقّق من التوقيع كأي تحديث.</string>
-    <string name="older_uninstall_body">الإصدار %2$s من %1$s مثبّت حالياً. للرجوع إلى %3$s، احذف النسخة الحالية أولاً (ستُحذف بياناتها وإعداداتها)، ثم اختر %3$s مجدداً.</string>
-    <string name="older_uninstall">احذف النسخة الحالية أولاً</string>
+    <string name="back_action">الرجوع إلى %1$s</string>
+    <string name="back_title">الرجوع إلى %1$s؟</string>
+    <string name="back_body">لا يمكن لنظام Android الرجوع إلا بحذف %1$s %2$s أولاً، مما يحذف بياناته وإعداداته. يحمّل Open Shelf الإصدار %3$s أولاً، ثم يحذف %2$s ويثبّت %3$s.</string>
+    <string name="back_go">احذف وارجع</string>
+    <string name="back_cancelled">قام Open Shelf بإلغاء تثبيت الإصدار الأحدث، لكن التثبيت أُلغي. اضغط على تثبيت لإعادة التطبيق.</string>
     <string name="older_no_apk">هذا الإصدار لا يحتوي على ملف APK يمكن للمتجر تثبيته.</string>
     <string name="older_failed">تعذّر الاتصال بـ GitHub. حاول مرة أخرى بعد دقيقة.</string>
     <string name="action_cancel">إلغاء</string>

@@ -238,8 +238,11 @@
     <string name="older_title">%1$sをインストールしますか？</string>
     <string name="older_checking">GitHubでこのリリースを確認しています…</string>
     <string name="older_install_body">Open ShelfはプロジェクトのGitHubリリースから%1$sをダウンロードしてインストールします。通常のアップデートと同じく、先に署名キーを確認します。</string>
-    <string name="older_uninstall_body">%1$s %2$sがインストールされています。%3$sに戻すには、先にアンインストールしてください。アプリのデータと設定は削除されます。その後、もう一度%3$sを選んでください。</string>
-    <string name="older_uninstall">先にアンインストール</string>
+    <string name="back_action">%1$sに戻す</string>
+    <string name="back_title">%1$sに戻しますか？</string>
+    <string name="back_body">Androidでは、先に%1$s %2$sをアンインストールしないと戻せません。アプリのデータと設定は削除されます。Open Shelfはまず%3$sをダウンロードし、%2$sをアンインストールしてから%3$sをインストールします。</string>
+    <string name="back_go">アンインストールして戻す</string>
+    <string name="back_cancelled">Open Shelf は新しいバージョンをアンインストールしましたが、インストールはキャンセルされました。「インストール」を押すとアプリを元に戻せます。</string>
     <string name="older_no_apk">このリリースにはOpen ShelfがインストールできるAPKがありません。</string>
     <string name="older_failed">GitHubに接続できませんでした。少し待ってからもう一度お試しください。</string>
     <string name="action_cancel">キャンセル</string>

@@ -528,6 +528,7 @@ object L {
     private lateinit var app: Context
     private var current by mutableStateOf<android.content.res.Resources?>(null)
     val res: android.content.res.Resources get() = current!!
+    val ready get() = current != null
 
     fun init(ctx: Context) {
         app = ctx.applicationContext
@@ -833,6 +834,20 @@ object Prefs {
         file.edit().putString("key.$pkg", cert).apply()
     }
 
+    val tags = mutableStateMapOf<String, String>()
+    val prevs = mutableStateMapOf<String, String>()
+
+    fun tagOf(pkg: String) = tags[pkg]
+    fun prevOf(pkg: String) = prevs[pkg]
+
+    fun setTags(pkg: String, tag: String, prev: String?) {
+        tags[pkg] = tag
+        if (prev != null) prevs[pkg] = prev else prevs.remove(pkg)
+        val e = file.edit().putString("ver.$pkg", tag)
+        if (prev != null) e.putString("prev.$pkg", prev) else e.remove("prev.$pkg")
+        e.apply()
+    }
+
     fun forgetKey(pkg: String) {
         acceptedKeys.remove(pkg)
         file.edit().remove("key.$pkg").apply()
@@ -840,7 +855,14 @@ object Prefs {
 
     fun init(ctx: Context) {
         file = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE)
-        file.all.forEach { (k, v) -> if (k.startsWith("key.") && v is String) acceptedKeys[k.removePrefix("key.")] = v }
+        file.all.forEach { (k, v) ->
+            if (v !is String) return@forEach
+            when {
+                k.startsWith("key.") -> acceptedKeys[k.removePrefix("key.")] = v
+                k.startsWith("ver.") -> tags[k.removePrefix("ver.")] = v
+                k.startsWith("prev.") -> prevs[k.removePrefix("prev.")] = v
+            }
+        }
         accent = file.getInt("accent", 0).coerceIn(accents.indices)
         theme = file.getInt("theme", 0).coerceIn(themes.indices)
         hideStreams = file.getBoolean("hideStreams", true)

@@ -238,8 +238,11 @@
     <string name="older_title">安裝 %1$s？</string>
     <string name="older_checking">正在 GitHub 上查詢此版本…</string>
     <string name="older_install_body">Open Shelf 會從專案的 GitHub 發行頁下載 %1$s 並安裝。和一般更新一樣，會先檢查簽章金鑰。</string>
-    <string name="older_uninstall_body">已安裝 %1$s %2$s。要退回 %3$s，需要先解除安裝，這會刪除它的資料和設定。然後再選一次 %3$s。</string>
-    <string name="older_uninstall">先解除安裝</string>
+    <string name="back_action">退回到 %1$s</string>
+    <string name="back_title">退回到 %1$s？</string>
+    <string name="back_body">Android 只能先解除安裝 %1$s %2$s 才能退回，這會刪除它的資料和設定。Open Shelf 會先下載 %3$s，然後解除安裝 %2$s 並安裝 %3$s。</string>
+    <string name="back_go">解除安裝並退回</string>
+    <string name="back_cancelled">Open Shelf 已解除安裝較新的版本，但安裝已被取消。請按「安裝」以還原此應用程式。</string>
     <string name="older_no_apk">此版本沒有 Open Shelf 可以安裝的 APK。</string>
     <string name="older_failed">無法連線到 GitHub。請稍後再試。</string>
     <string name="action_cancel">取消</string>

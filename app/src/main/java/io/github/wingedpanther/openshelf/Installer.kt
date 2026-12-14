@@ -78,6 +78,29 @@ internal fun downloadSources(url: String, sha256: String?, mode: Int, mirrors: L
     return if (mode == 2 || preferMirror) viaMirror + url else listOf(url) + viaMirror
 }
 
+internal fun previousTag(storedTag: String?, installedVersionName: String?, releaseTags: List<String>): String? =
+    installedVersionName?.removePrefix("v")?.let { v -> releaseTags.firstOrNull { it.removePrefix("v") == v } } ?: storedTag
+
+internal fun nextPrevious(installedBefore: String?, previous: String?, newTag: String): String? =
+    if (installedBefore != null && SelfUpdate.newer(newTag.removePrefix("v"), installedBefore.removePrefix("v"))) previous else null
+
+internal fun isDowngrade(installedVersionName: String?, tag: String): Boolean =
+    installedVersionName != null && SelfUpdate.newer(installedVersionName.removePrefix("v"), tag.removePrefix("v"))
+
+internal fun goBackTo(prev: String?, installedVersionName: String?): String? =
+    prev?.takeIf { isDowngrade(installedVersionName, it) }
+
+internal fun goBackFile(path: String?, cacheDir: File): File? =
+    path?.let(::File)?.takeIf { it.isFile && it.parentFile?.canonicalFile == cacheDir.canonicalFile }
+
+internal enum class GoBackPlan { UNINSTALL_FIRST, INSTALL_DIRECT, WRONG_APP }
+
+internal fun goBackPlan(targetPkg: String, filePkg: String?, fileVersionCode: Long, installedVersionCode: Long?): GoBackPlan = when {
+    filePkg != targetPkg -> GoBackPlan.WRONG_APP
+    installedVersionCode != null && fileVersionCode < installedVersionCode -> GoBackPlan.UNINSTALL_FIRST
+    else -> GoBackPlan.INSTALL_DIRECT
+}
+
 object Installer {
     val jobs = mutableStateMapOf<String, Job>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -161,23 +184,27 @@ object Installer {
         if (!room(appCtx, app.id, file, apk.size)) return
         jobs[app.id] = Job.Downloading(0, apk.size)
         launchTracked(app.id) {
-            val show: (Long, Long, Long) -> Unit = { done, total, speed -> jobs[app.id] = Job.Downloading(done, total, speed) }
-            val mirrored = download(appCtx, apk, file, mirrors = true, progress = show)
-            jobs[app.id] = Job.Checking
-            if (mirrored && withContext(Dispatchers.IO) { hashCheck(apk.sha256, file) } == HashCheck.DIFFERS) {
-                file.delete()
-                preferMirror = false
-                download(appCtx, apk, file, mirrors = false, progress = show)
-                jobs[app.id] = Job.Checking
-            }
-            if (withContext(Dispatchers.IO) { hashCheck(apk.sha256, file) } == HashCheck.DIFFERS) {
-                file.delete()
-                File(file.path + ".part").delete()
-                jobs[app.id] = Job.Failed(str(R.string.err_hash))
-                return@launchTracked
-            }
-            place(appCtx, app, file)
+            if (fetch(appCtx, app.id, apk, file)) place(appCtx, app, file)
         }
+    }
+
+    private suspend fun fetch(appCtx: Context, id: String, apk: Apk, file: File): Boolean {
+        val show: (Long, Long, Long) -> Unit = { done, total, speed -> jobs[id] = Job.Downloading(done, total, speed) }
+        val mirrored = download(appCtx, apk, file, mirrors = true, progress = show)
+        jobs[id] = Job.Checking
+        if (mirrored && withContext(Dispatchers.IO) { hashCheck(apk.sha256, file) } == HashCheck.DIFFERS) {
+            file.delete()
+            preferMirror = false
+            download(appCtx, apk, file, mirrors = false, progress = show)
+            jobs[id] = Job.Checking
+        }
+        if (withContext(Dispatchers.IO) { hashCheck(apk.sha256, file) } == HashCheck.DIFFERS) {
+            file.delete()
+            File(file.path + ".part").delete()
+            jobs[id] = Job.Failed(str(R.string.err_hash))
+            return false
+        }
+        return true
     }
 
     private suspend fun place(appCtx: Context, app: App, file: File, ask: Boolean = false) {
@@ -193,23 +220,28 @@ object Installer {
             jobs[app.id] = Job.Held(held.first, held.second)
             return
         }
-        jobs[app.id] = Job.Installing
+        noteInstall(appCtx, target, Device.installed(appCtx, target.pkg))
+        installFile(appCtx, app.id, target.pkg, file, ask)
+    }
+
+    private suspend fun installFile(appCtx: Context, id: String, pkg: String, file: File, ask: Boolean = false) {
+        jobs[id] = Job.Installing
         val session = try {
-            withContext(Dispatchers.IO) { commit(appCtx, target, file, ask) }
+            withContext(Dispatchers.IO) { commit(appCtx, id, pkg, file, ask) }
         } catch (e: Exception) {
-            if (!handOff(appCtx, app.id, file)) throw e
+            if (!handOff(appCtx, id, file)) throw e
             null
         }
         if (session != null) {
-            current[app.id] = session
+            current[id] = session
             delay(INSTALL_TIMEOUT)
-            fun waiting() = current[app.id] == session && session !in answered && jobs[app.id] == Job.Installing
+            fun waiting() = current[id] == session && session !in answered && jobs[id] == Job.Installing
             while (waiting() && !onScreen) delay(RECHECK)
             if (waiting()) {
                 runCatching { appCtx.packageManager.packageInstaller.abandonSession(session) }
                 answered(session)
-                if (!handOff(appCtx, app.id, file)) failed(app.id, str(R.string.err_install_timeout))
-                settled(appCtx, app.id)
+                if (!handOff(appCtx, id, file)) failed(id, str(R.string.err_install_timeout))
+                settled(appCtx, id)
             }
         }
     }
@@ -349,10 +381,10 @@ object Installer {
         }
     }
 
-    private fun commit(ctx: Context, app: App, file: File, ask: Boolean): Int {
+    private fun commit(ctx: Context, id: String, pkg: String, file: File, ask: Boolean): Int {
         val pi = ctx.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-            if (app.pkg.isNotEmpty()) setAppPackageName(app.pkg)
+            if (pkg.isNotEmpty()) setAppPackageName(pkg)
             setSize(file.length())
             if (Build.VERSION.SDK_INT >= 31 && !ask) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         }
@@ -362,7 +394,7 @@ object Installer {
                 file.inputStream().use { it.copyTo(out) }
                 session.fsync(out)
             }
-            val intent = Intent(ctx, InstallResultReceiver::class.java).putExtra("appId", app.id).putExtra("apk", file.path).putExtra("session", sessionId)
+            val intent = Intent(ctx, InstallResultReceiver::class.java).putExtra("appId", id).putExtra("apk", file.path).putExtra("session", sessionId)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
             session.commit(PendingIntent.getBroadcast(ctx, sessionId, intent, flags).intentSender)
         }
@@ -404,7 +436,7 @@ object Installer {
         val asked = SystemClock.elapsedRealtime()
         val shown = confirm != null && runCatching { ctx.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
         if (!shown) {
-            if (apk == null || !handOff(ctx, id, apk)) failed(id, str(R.string.err_blocked))
+            if (apk == null || result.getBooleanExtra("goBack", false) || !handOff(ctx, id, apk)) failed(id, str(R.string.err_blocked))
             settled(ctx, id)
             return
         }
@@ -428,20 +460,106 @@ object Installer {
         waiting.removeFirstOrNull()?.let { confirm(ctx, it) }
     }
 
+    private class Record(val pkg: String, val tag: String, val before: String?, val previous: String?)
+    private val records = HashMap<String, Record>()
+    private val goBacks = HashMap<String, Pair<String, File>>()
+    private val removed = HashSet<String>()
+
+    private fun noteInstall(ctx: Context, target: App, before: Installed?) {
+        if (target.pkg == ctx.packageName) return
+        val previous = before?.let { previousTag(Prefs.tagOf(target.pkg), it.versionName, target.releases.map { r -> r.tag }) }
+        records[target.id] = Record(target.pkg, target.version, before?.versionName, previous)
+    }
+
+    fun goBack(ctx: Context, target: App) = Lock.guard { goBackNow(ctx, target) }
+
+    private fun goBackNow(ctx: Context, target: App) {
+        val appCtx = ctx.applicationContext
+        if (busy(target.id) || !allowed(ctx, target.id)) return
+        val apk = pickApk(target)
+        val file = File(Device.cacheDir(appCtx), "${target.id}-${target.version}-${apk.abi}.apk")
+        if (!room(appCtx, target.id, file, apk.size)) return
+        jobs[target.id] = Job.Downloading(0, apk.size)
+        launchTracked(target.id) {
+            if (!fetch(appCtx, target.id, apk, file)) return@launchTracked
+            val held = withContext(Dispatchers.IO) { checkSignature(appCtx, target, file) }
+            if (held != null) {
+                jobs[target.id] = Job.Held(held.first, held.second)
+                return@launchTracked
+            }
+            val pi = withContext(Dispatchers.IO) { appCtx.packageManager.getPackageArchiveInfo(file.path, 0) } ?: throw IOException(str(R.string.err_incompatible))
+            val before = Device.installed(appCtx, target.pkg)
+            val plan = goBackPlan(target.pkg, pi.packageName, androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pi), before?.versionCode)
+            if (plan == GoBackPlan.WRONG_APP) {
+                jobs[target.id] = Job.Failed(str(R.string.held_other_build, target.name))
+                return@launchTracked
+            }
+            noteInstall(appCtx, target, before)
+            if (plan == GoBackPlan.INSTALL_DIRECT) {
+                installFile(appCtx, target.id, target.pkg, file)
+                return@launchTracked
+            }
+            goBacks[target.id] = target.pkg to file
+            jobs[target.id] = Job.Installing
+            val intent = Intent(appCtx, InstallResultReceiver::class.java).putExtra("appId", target.id).putExtra("apk", file.path).putExtra("pkg", target.pkg).putExtra("goBack", true)
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
+            try {
+                appCtx.packageManager.packageInstaller.uninstall(target.pkg, PendingIntent.getBroadcast(appCtx, target.id.hashCode(), intent, flags).intentSender)
+            } catch (e: Exception) {
+                failed(target.id, e.message ?: str(R.string.err_generic))
+                return@launchTracked
+            }
+            delay(INSTALL_TIMEOUT)
+            fun waiting() = target.id in goBacks && jobs[target.id] == Job.Installing
+            while (waiting() && !onScreen) delay(RECHECK)
+            if (waiting()) {
+                failed(target.id, str(R.string.err_install_timeout))
+                settled(appCtx, target.id)
+            }
+        }
+    }
+
+    fun uninstalled(ctx: Context, id: String, apk: String?, removedPkg: String?) {
+        val appCtx = ctx.applicationContext
+        removed.add(id)
+        goBacks.remove(id)?.let { (pkg, file) ->
+            launchTracked(id) { installFile(appCtx, id, pkg, file) }
+            return
+        }
+        // Open Shelf was closed while Android's uninstall screen was open: the file it checked is still in the cache.
+        val file = goBackFile(apk, Device.cacheDir(appCtx)) ?: return failed(id, str(R.string.back_cancelled))
+        launchTracked(id) {
+            val pkg = withContext(Dispatchers.IO) { appCtx.packageManager.getPackageArchiveInfo(file.path, 0)?.packageName }
+                ?.takeIf { it == removedPkg } ?: return@launchTracked failed(id, str(R.string.back_cancelled))
+            installFile(appCtx, id, pkg, file)
+        }
+    }
+
     private val direct = HashMap<String, ManualLink>()
 
     fun finished(ctx: Context, id: String) {
+        removed.remove(id)
         jobs.remove(id)
+        records.remove(id)?.let { Prefs.setTags(it.pkg, it.tag, nextPrevious(it.before, it.previous, it.tag)) }
         direct.remove(id)?.let { ManualLinks.addInstalled(ctx, it.repo, it.pkg, it.cert, it.tag) }
         Device.tick++
     }
 
     fun failed(id: String, message: String) {
+        records.remove(id)
+        goBacks.remove(id)
+        removed.remove(id)
         jobs[id] = Job.Failed(message)
         Device.tick++
     }
 
     fun cancelled(id: String) {
+        if (removed.contains(id)) {
+            failed(id, str(R.string.back_cancelled))
+            return
+        }
+        records.remove(id)
+        goBacks.remove(id)
         if (jobs[id] == Job.Installing) jobs.remove(id)
     }
 }
@@ -449,6 +567,10 @@ object Installer {
 class InstallResultReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val id = intent.getStringExtra("appId") ?: return
+        if (!L.ready) {
+            Prefs.init(ctx)
+            L.init(ctx)
+        }
         val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         if (status != PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Installer.answered(intent.getIntExtra("session", -1))
@@ -456,7 +578,8 @@ class InstallResultReceiver : BroadcastReceiver() {
         }
         when (status) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> Installer.confirm(ctx, intent)
-            PackageInstaller.STATUS_SUCCESS -> Installer.finished(ctx.applicationContext, id)
+            PackageInstaller.STATUS_SUCCESS ->
+                if (intent.getBooleanExtra("goBack", false)) Installer.uninstalled(ctx.applicationContext, id, intent.getStringExtra("apk"), intent.getStringExtra("pkg")) else Installer.finished(ctx.applicationContext, id)
             PackageInstaller.STATUS_FAILURE_ABORTED -> Installer.cancelled(id)
             PackageInstaller.STATUS_FAILURE_CONFLICT ->
                 Installer.failed(id, str(R.string.err_conflict))
