@@ -526,7 +526,6 @@ object Installer {
             launchTracked(id) { installFile(appCtx, id, pkg, file) }
             return
         }
-        // Open Shelf was closed while Android's uninstall screen was open: the file it checked is still in the cache.
         val file = goBackFile(apk, Device.cacheDir(appCtx)) ?: return failed(id, str(R.string.back_cancelled))
         launchTracked(id) {
             val pkg = withContext(Dispatchers.IO) { appCtx.packageManager.getPackageArchiveInfo(file.path, 0)?.packageName }
